@@ -1,0 +1,72 @@
+.scene-viz {
+  --sv-ink:#152843; --sv-muted:#566781; --sv-line:#dfe3ee; --sv-accent:#4946da; --sv-bg:#f7f8fc;
+  container-type:inline-size; color:var(--sv-ink); padding:18px; margin:16px 0;
+  font-size:14px; font-variant-numeric:tabular-nums; background:white;
+  border:1px solid var(--sv-line); border-radius:14px; min-width:0; text-align:left;
+}
+.scene-viz .sv-heading {font-size:17px; font-weight:750; margin:0 0 10px}
+.scene-viz p, .scene-viz small, .sv-toolbar>span {font-size:13px; line-height:1.6; color:var(--sv-muted)}
+.scene-viz p {margin:8px 0}
+.scene-viz small {display:block; margin:0 0 3px; font-weight:450}
+.scene-viz button {font-size:13px; font-weight:600; background:none; color:var(--sv-accent); padding:6px 0}
+.scene-viz button:hover {filter:none; transform:none; text-decoration:underline}
+.scene-viz button:focus-visible {outline:2px solid var(--sv-accent); outline-offset:-2px}
+.sv-scroll {max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain}
+.sv-toolbar,.sv-now {display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin:10px 0}
+.sv-toolbar select {font-size:14px; font-weight:500; margin:0; padding:8px 12px; width:auto; max-width:100%}
+.sv-paths {display:grid; gap:8px}
+.sv-path {border-radius:8px; padding:10px 14px; background:var(--sv-bg);
+  display:grid; align-items:center; gap:12px 24px; overflow-wrap:anywhere;
+  grid-template-columns:1.25fr 1fr 1.4fr .9fr auto; font-weight:600}
+.sv-path>b {color:var(--sv-accent)}
+.sv-path>div:nth-of-type(n+2) {position:relative}
+.sv-path>div:nth-of-type(n+2)::before {content:'→'; position:absolute; left:-21px; color:#7c88a5; top:12px}
+.sv-path>div>span {font-weight:450}
+.scene-viz .sv-win {color:#087e74}
+.scene-viz .sv-loss {color:#af4f10}
+.scene-viz table.sv-rounds {border-collapse:separate; border-spacing:3px; width:100%; font-size:13px}
+.scene-viz .sv-rounds :is(td,th) {border:none; padding:0; text-align:center}
+.scene-viz .sv-rounds th {font-size:12px; white-space:nowrap; font-weight:600; color:var(--sv-muted)}
+.scene-viz .sv-rounds tr>th:first-child {position:sticky; left:0; background:white; text-align:left; padding-right:8px; z-index:1}
+.scene-viz .sv-rounds button {display:block; width:100%; min-width:53px; padding:5px 2px;
+  background:#f3f4f9; border-radius:7px; line-height:1.55; font-size:13px; color:var(--sv-ink)}
+.sv-rounds button>span {display:block; font-size:12px; font-weight:500}
+.scene-viz button.sv-won {color:#076a61; background:#ddf5ed}
+.scene-viz button.sv-expired {color:#a0470a; background:#fff0da}
+.scene-viz .sv-rounds button:is([aria-pressed="true"],:hover) {text-decoration:none; box-shadow:inset 0 0 0 2px var(--sv-accent)}
+.sv-now {padding-top:10px; border-top:1px solid var(--sv-line); font-size:13px; margin-bottom:0}
+.sv-now span {color:var(--sv-muted)}
+.sv-sides {display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.sv-sides>div {background:var(--sv-bg); border-radius:9px; padding:10px 14px}
+.sv-sides b {font-size:21px; font-weight:700}
+.sv-gantt {display:block; width:100%; min-width:590px; color:#283959; font-size:13px; font-weight:600}
+.sv-gantt text:not([fill]) {fill:currentColor}
+.sv-gantt g:hover rect {stroke:var(--sv-ink); stroke-width:2}
+.scene-viz .sv-compare {display:grid; grid-template-columns:1.05fr 1.25fr 1fr; align-items:center;
+  gap:6px 20px; width:100%; padding:9px 12px; font-size:13px; border:none;
+  line-height:1.5; color:var(--sv-ink); text-align:left}
+div.sv-compare {background:var(--sv-bg); color:var(--sv-muted)}
+.scene-viz button.sv-compare:is(:hover,[aria-pressed="true"]) {background:#f1f0ff; text-decoration:none}
+.scene-viz .sv-compare[aria-pressed="true"] {box-shadow:inset 3px 0 var(--sv-accent); border-radius:1px 8px 8px 1px}
+.sv-compare .sv-metric {display:grid; grid-template-columns:minmax(0,1fr) 72px; gap:5px; align-items:center; text-align:right}
+.sv-metric:last-child {color:var(--sv-accent)}
+.sv-compare svg {display:block; width:100%; height:24px}
+@container (max-width:780px) {
+  .sv-path {grid-template-columns:1fr 1.4fr 1fr; gap:8px 24px}
+  .sv-path>b,.sv-path>button {grid-column:1/-1}
+  .sv-path>button {justify-self:start; padding:0}
+  .scene-viz .sv-compare {gap:5px 14px; grid-template-columns:1.2fr 1fr 1fr}
+  .sv-compare .sv-metric {display:flex; flex-direction:column-reverse; gap:0; min-width:0}
+}
+@container (max-width:520px) {
+  .scene-viz .sv-compare {grid-template-columns:1fr 1fr; padding:8px}
+  .sv-compare>span:first-child {grid-column:1/-1}
+  .sv-compare small {display:inline; margin-left:5px}
+  .sv-compare>b:first-child {display:none}
+  .sv-sides {grid-template-columns:1fr}
+  .sv-path {grid-template-columns:1fr; gap:6px}
+  .sv-path>div {display:flex; gap:3px 7px; flex-wrap:wrap}
+  .sv-path>div:nth-of-type(n+2)::before {display:none}
+  .sv-path>div>small {margin:0}
+  .sv-now {gap:6px 16px}
+}

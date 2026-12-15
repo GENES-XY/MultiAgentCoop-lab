@@ -1,0 +1,57 @@
+.if-view {
+  --if-a:#4845d6; --if-b:#087a70; --if-line:#dce3f0;
+  container:influence / inline-size; font:inherit; font-size:14px; color:#1a2d46;
+  padding:18px; margin:18px 0; border:1px solid var(--if-line); border-radius:15px; background:white;
+  overflow-wrap:anywhere;
+}
+.if-view .if-head,.if-view .if-switch {display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0}
+.if-view .if-head {justify-content:space-between}
+.if-view h3 {font-size:17px; line-height:1.45; margin:0}
+.if-view .if-head select {min-width:0; width:auto; max-width:100%; padding:7px 10px; font-size:13px; margin:0; min-height:36px}
+.if-switch button {font-size:16px; line-height:1.25; padding:8px 12px; color:var(--if-a); background:#eff1ff}
+.if-view button:disabled {cursor:default; opacity:.6; transform:none}
+.if-view .if-switch select {min-width:0; flex:1 1 114px}
+.if-switch {flex:0 1 365px}
+.if-view p,.if-view .if-head span {color:#556681; font-size:13px; margin:10px 0}
+.if-view .if-metrics,.if-view .if-sides {display:grid; gap:10px; grid-template-columns:repeat(7,minmax(0,1fr))}
+.if-metrics button {
+  display:block; padding:9px 8px 6px; color:#465976; font-size:13px; font-weight:500; background:#f5f7fc;
+  border:1px solid transparent; line-height:1.6;
+}
+.if-metrics button b {display:block; font-size:23px; color:#192b43}
+.if-metrics button:nth-child(4) b {color:var(--if-b)}
+.if-metrics button:nth-child(5) b {color:#ae4f15}
+.if-metrics button[aria-pressed=true] {background:#eeedff; border-color:#7772e2; color:#332db7}
+.if-metrics button[aria-pressed=true] b {color:var(--if-a)}
+.if-case>p {font-weight:500}
+.if-case>p b {color:#1a2d46; font-size:15px}
+.if-view .if-sides {grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start}
+.if-sides article {--side:var(--if-a); background:#f7f8fc; border-radius:11px; padding:15px 17px; min-width:0}
+.if-sides article+article {--side:var(--if-b)}
+.if-sides h4 {font-size:15px; margin:0; color:var(--side)}
+.if-sides ol {padding:0; list-style:none; margin:14px 0 0}
+.if-sides li {position:relative; padding:0 0 13px 20px; line-height:1.5}
+.if-sides li::before {content:""; position:absolute; left:0; top:6px; width:8px; height:8px; border-radius:50%; background:var(--side)}
+.if-sides li:not(:last-child)::after {content:""; position:absolute; left:3px; top:18px; bottom:-2px; border-left:2px solid #d7dfed}
+.if-sides small {display:block; font-size:12px; color:#586985; margin-bottom:2px}
+.if-sides .if-message {white-space:pre-wrap; display:block; max-height:9em; overflow:auto}
+.if-outcome {display:flex; align-items:center; gap:15px; border-top:1px solid var(--if-line); color:var(--side); padding-top:10px}
+.if-outcome strong {white-space:nowrap; font-size:17px}
+.if-outcome svg {min-width:0}
+.if-sides details {padding-top:9px; margin:0; border:none}
+.if-sides summary {font-size:13px; color:#3b4c79; font-weight:550}
+.if-sides details p {margin:6px 0}
+@container influence (max-width:680px) {
+  .if-view .if-metrics {grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .if-metrics button {padding:6px 2px; font-size:12px}
+  .if-metrics button b {font-size:18px}
+  .if-view .if-sides {grid-template-columns:minmax(0,1fr)}
+  .if-view .if-head span {margin:0}
+  .if-view .if-head select {font-size:12px; padding-inline:4px}
+}
+@container influence (max-width:285px) {
+  .if-view .if-metrics {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .if-view .if-switch {gap:4px}
+  .if-switch button {padding-inline:6px}
+  .if-sides article {padding:10px}
+}

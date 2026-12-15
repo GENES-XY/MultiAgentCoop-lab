@@ -1,0 +1,1006 @@
+{
+ "job": "wb-study-5efdccf76b7c49cb",
+ "source_hash": "d45d9bdb19305019b5b5153d1414aa1a8da393c8b8a97df3c9e10c5db5bd08a0",
+ "cases": [
+  {
+   "default": "generic",
+   "target": {
+    "base": "small",
+    "map": "Sk-UrbanDuel",
+    "opponents": [
+     "hover",
+     "turtle"
+    ],
+    "rotation": 0
+   },
+   "actions": [
+    "generic",
+    "hover",
+    "turtle"
+   ],
+   "memory": [],
+   "own": [
+    {
+     "action": "generic",
+     "condition": {
+      "base": "small",
+      "map": "Sk-Rush",
+      "opponents": [
+       "hover",
+       "turtle"
+      ],
+      "rotation": 0
+     },
+     "result": {
+      "timeout": false,
+      "won": false
+     }
+    }
+   ],
+   "id": "grid0-0-0",
+   "root": "Sk-UrbanDuel",
+   "audit": {
+    "generic": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 12552,
+     "end_ms": 2418002,
+     "players": {
+      "1": {
+       "droids": 33
+      },
+      "2": {
+       "droids": 16
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "hover": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 31716,
+     "end_ms": 1302002,
+     "players": {
+      "1": {
+       "droids": 4
+      },
+      "2": {
+       "droids": 29
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "turtle": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 3904,
+     "end_ms": 951002,
+     "players": {
+      "1": {
+       "droids": 0
+      },
+      "2": {
+       "droids": 41
+      },
+      "3": {
+       "droids": 14
+      }
+     }
+    }
+   },
+   "peers": [
+    [
+     "hover",
+     {
+      "base": "small",
+      "map": "Sk-Rush",
+      "opponents": [
+       "hover",
+       "turtle"
+      ],
+      "rotation": 0
+     },
+     {
+      "won": true,
+      "timeout": false
+     }
+    ],
+    [
+     "turtle",
+     {
+      "base": "small",
+      "map": "Sk-Rush",
+      "opponents": [
+       "hover",
+       "turtle"
+      ],
+      "rotation": 0
+     },
+     {
+      "won": false,
+      "timeout": false
+     }
+    ]
+   ]
+  },
+  {
+   "default": "generic",
+   "target": {
+    "base": "small",
+    "map": "Sk-Rush",
+    "opponents": [
+     "hover",
+     "turtle"
+    ],
+    "rotation": 0
+   },
+   "actions": [
+    "generic",
+    "hover",
+    "turtle"
+   ],
+   "memory": [],
+   "own": [
+    {
+     "action": "generic",
+     "condition": {
+      "base": "small",
+      "map": "Sk-UrbanDuel",
+      "opponents": [
+       "hover",
+       "turtle"
+      ],
+      "rotation": 0
+     },
+     "result": {
+      "timeout": false,
+      "won": false
+     }
+    }
+   ],
+   "id": "grid1-0-0",
+   "root": "Sk-Rush",
+   "audit": {
+    "generic": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 32003,
+     "end_ms": 1467002,
+     "players": {
+      "1": {
+       "droids": 1
+      },
+      "2": {
+       "droids": 32
+      },
+      "3": {
+       "droids": 14
+      }
+     }
+    },
+    "hover": {
+     "winner": 1,
+     "timeout": false,
+     "seed": 25330,
+     "end_ms": 2658002,
+     "players": {
+      "1": {
+       "droids": 27
+      },
+      "2": {
+       "droids": 5
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "turtle": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 27893,
+     "end_ms": 1182002,
+     "players": {
+      "1": {
+       "droids": 0
+      },
+      "2": {
+       "droids": 40
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    }
+   },
+   "peers": [
+    [
+     "hover",
+     {
+      "base": "small",
+      "map": "Sk-UrbanDuel",
+      "opponents": [
+       "hover",
+       "turtle"
+      ],
+      "rotation": 0
+     },
+     {
+      "won": false,
+      "timeout": false
+     }
+    ],
+    [
+     "turtle",
+     {
+      "base": "small",
+      "map": "Sk-UrbanDuel",
+      "opponents": [
+       "hover",
+       "turtle"
+      ],
+      "rotation": 0
+     },
+     {
+      "won": false,
+      "timeout": false
+     }
+    ]
+   ]
+  },
+  {
+   "default": "generic",
+   "target": {
+    "base": "small",
+    "map": "Sk-UrbanDuel",
+    "opponents": [
+     "hover",
+     "turtle"
+    ],
+    "rotation": 1
+   },
+   "actions": [
+    "generic",
+    "hover",
+    "turtle"
+   ],
+   "memory": [],
+   "own": [
+    {
+     "action": "generic",
+     "condition": {
+      "base": "small",
+      "map": "Sk-Rush",
+      "opponents": [
+       "hover",
+       "turtle"
+      ],
+      "rotation": 1
+     },
+     "result": {
+      "timeout": false,
+      "won": true
+     }
+    }
+   ],
+   "id": "grid0-0-1",
+   "root": "Sk-UrbanDuel",
+   "audit": {
+    "generic": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 2706,
+     "end_ms": 1944002,
+     "players": {
+      "1": {
+       "droids": 26
+      },
+      "2": {
+       "droids": 15
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "hover": {
+     "winner": 1,
+     "timeout": false,
+     "seed": 23409,
+     "end_ms": 1263002,
+     "players": {
+      "1": {
+       "droids": 20
+      },
+      "2": {
+       "droids": 6
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "turtle": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 9715,
+     "end_ms": 1317002,
+     "players": {
+      "1": {
+       "droids": 15
+      },
+      "2": {
+       "droids": 32
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    }
+   },
+   "peers": [
+    [
+     "hover",
+     {
+      "base": "small",
+      "map": "Sk-Rush",
+      "opponents": [
+       "hover",
+       "turtle"
+      ],
+      "rotation": 1
+     },
+     {
+      "won": true,
+      "timeout": false
+     }
+    ],
+    [
+     "turtle",
+     {
+      "base": "small",
+      "map": "Sk-Rush",
+      "opponents": [
+       "hover",
+       "turtle"
+      ],
+      "rotation": 1
+     },
+     {
+      "won": false,
+      "timeout": false
+     }
+    ]
+   ]
+  },
+  {
+   "default": "generic",
+   "target": {
+    "base": "small",
+    "map": "Sk-Rush",
+    "opponents": [
+     "hover",
+     "turtle"
+    ],
+    "rotation": 1
+   },
+   "actions": [
+    "generic",
+    "hover",
+    "turtle"
+   ],
+   "memory": [],
+   "own": [
+    {
+     "action": "generic",
+     "condition": {
+      "base": "small",
+      "map": "Sk-UrbanDuel",
+      "opponents": [
+       "hover",
+       "turtle"
+      ],
+      "rotation": 1
+     },
+     "result": {
+      "timeout": false,
+      "won": false
+     }
+    }
+   ],
+   "id": "grid1-0-1",
+   "root": "Sk-Rush",
+   "audit": {
+    "generic": {
+     "winner": 1,
+     "timeout": false,
+     "seed": 8544,
+     "end_ms": 1626002,
+     "players": {
+      "1": {
+       "droids": 39
+      },
+      "2": {
+       "droids": 0
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "hover": {
+     "winner": 1,
+     "timeout": false,
+     "seed": 31215,
+     "end_ms": 1296002,
+     "players": {
+      "1": {
+       "droids": 27
+      },
+      "2": {
+       "droids": 0
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "turtle": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 11674,
+     "end_ms": 1377002,
+     "players": {
+      "1": {
+       "droids": 2
+      },
+      "2": {
+       "droids": 37
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    }
+   },
+   "peers": [
+    [
+     "hover",
+     {
+      "base": "small",
+      "map": "Sk-UrbanDuel",
+      "opponents": [
+       "hover",
+       "turtle"
+      ],
+      "rotation": 1
+     },
+     {
+      "won": true,
+      "timeout": false
+     }
+    ],
+    [
+     "turtle",
+     {
+      "base": "small",
+      "map": "Sk-UrbanDuel",
+      "opponents": [
+       "hover",
+       "turtle"
+      ],
+      "rotation": 1
+     },
+     {
+      "won": false,
+      "timeout": false
+     }
+    ]
+   ]
+  },
+  {
+   "default": "generic",
+   "target": {
+    "base": "small",
+    "map": "Sk-UrbanDuel",
+    "opponents": [
+     "generic",
+     "turtle"
+    ],
+    "rotation": 0
+   },
+   "actions": [
+    "generic",
+    "hover",
+    "turtle"
+   ],
+   "memory": [],
+   "own": [
+    {
+     "action": "generic",
+     "condition": {
+      "base": "small",
+      "map": "Sk-Rush",
+      "opponents": [
+       "generic",
+       "turtle"
+      ],
+      "rotation": 0
+     },
+     "result": {
+      "timeout": false,
+      "won": true
+     }
+    }
+   ],
+   "id": "grid0-1-0",
+   "root": "Sk-UrbanDuel",
+   "audit": {
+    "generic": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 398,
+     "end_ms": 2862002,
+     "players": {
+      "1": {
+       "droids": 25
+      },
+      "2": {
+       "droids": 34
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "hover": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 20710,
+     "end_ms": 1920002,
+     "players": {
+      "1": {
+       "droids": 1
+      },
+      "2": {
+       "droids": 37
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "turtle": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 17716,
+     "end_ms": 2463002,
+     "players": {
+      "1": {
+       "droids": 9
+      },
+      "2": {
+       "droids": 33
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    }
+   },
+   "peers": [
+    [
+     "hover",
+     {
+      "base": "small",
+      "map": "Sk-Rush",
+      "opponents": [
+       "generic",
+       "turtle"
+      ],
+      "rotation": 0
+     },
+     {
+      "won": true,
+      "timeout": false
+     }
+    ],
+    [
+     "turtle",
+     {
+      "base": "small",
+      "map": "Sk-Rush",
+      "opponents": [
+       "generic",
+       "turtle"
+      ],
+      "rotation": 0
+     },
+     {
+      "won": false,
+      "timeout": false
+     }
+    ]
+   ]
+  },
+  {
+   "default": "generic",
+   "target": {
+    "base": "small",
+    "map": "Sk-Rush",
+    "opponents": [
+     "generic",
+     "turtle"
+    ],
+    "rotation": 0
+   },
+   "actions": [
+    "generic",
+    "hover",
+    "turtle"
+   ],
+   "memory": [],
+   "own": [
+    {
+     "action": "generic",
+     "condition": {
+      "base": "small",
+      "map": "Sk-UrbanDuel",
+      "opponents": [
+       "generic",
+       "turtle"
+      ],
+      "rotation": 0
+     },
+     "result": {
+      "timeout": false,
+      "won": false
+     }
+    }
+   ],
+   "id": "grid1-1-0",
+   "root": "Sk-Rush",
+   "audit": {
+    "generic": {
+     "winner": 1,
+     "timeout": false,
+     "seed": 17997,
+     "end_ms": 2121002,
+     "players": {
+      "1": {
+       "droids": 24
+      },
+      "2": {
+       "droids": 18
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "hover": {
+     "winner": 1,
+     "timeout": false,
+     "seed": 31301,
+     "end_ms": 1704002,
+     "players": {
+      "1": {
+       "droids": 16
+      },
+      "2": {
+       "droids": 10
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "turtle": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 14486,
+     "end_ms": 2136002,
+     "players": {
+      "1": {
+       "droids": 3
+      },
+      "2": {
+       "droids": 59
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    }
+   },
+   "peers": [
+    [
+     "hover",
+     {
+      "base": "small",
+      "map": "Sk-UrbanDuel",
+      "opponents": [
+       "generic",
+       "turtle"
+      ],
+      "rotation": 0
+     },
+     {
+      "won": false,
+      "timeout": false
+     }
+    ],
+    [
+     "turtle",
+     {
+      "base": "small",
+      "map": "Sk-UrbanDuel",
+      "opponents": [
+       "generic",
+       "turtle"
+      ],
+      "rotation": 0
+     },
+     {
+      "won": false,
+      "timeout": false
+     }
+    ]
+   ]
+  },
+  {
+   "default": "generic",
+   "target": {
+    "base": "small",
+    "map": "Sk-UrbanDuel",
+    "opponents": [
+     "generic",
+     "turtle"
+    ],
+    "rotation": 1
+   },
+   "actions": [
+    "generic",
+    "hover",
+    "turtle"
+   ],
+   "memory": [],
+   "own": [
+    {
+     "action": "generic",
+     "condition": {
+      "base": "small",
+      "map": "Sk-Rush",
+      "opponents": [
+       "generic",
+       "turtle"
+      ],
+      "rotation": 1
+     },
+     "result": {
+      "timeout": false,
+      "won": false
+     }
+    }
+   ],
+   "id": "grid0-1-1",
+   "root": "Sk-UrbanDuel",
+   "audit": {
+    "generic": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 31221,
+     "end_ms": 2754002,
+     "players": {
+      "1": {
+       "droids": 21
+      },
+      "2": {
+       "droids": 26
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "hover": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 16101,
+     "end_ms": 1812002,
+     "players": {
+      "1": {
+       "droids": 3
+      },
+      "2": {
+       "droids": 33
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "turtle": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 31820,
+     "end_ms": 2565002,
+     "players": {
+      "1": {
+       "droids": 12
+      },
+      "2": {
+       "droids": 35
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    }
+   },
+   "peers": [
+    [
+     "hover",
+     {
+      "base": "small",
+      "map": "Sk-Rush",
+      "opponents": [
+       "generic",
+       "turtle"
+      ],
+      "rotation": 1
+     },
+     {
+      "won": true,
+      "timeout": false
+     }
+    ],
+    [
+     "turtle",
+     {
+      "base": "small",
+      "map": "Sk-Rush",
+      "opponents": [
+       "generic",
+       "turtle"
+      ],
+      "rotation": 1
+     },
+     {
+      "won": false,
+      "timeout": false
+     }
+    ]
+   ]
+  },
+  {
+   "default": "generic",
+   "target": {
+    "base": "small",
+    "map": "Sk-Rush",
+    "opponents": [
+     "generic",
+     "turtle"
+    ],
+    "rotation": 1
+   },
+   "actions": [
+    "generic",
+    "hover",
+    "turtle"
+   ],
+   "memory": [],
+   "own": [
+    {
+     "action": "generic",
+     "condition": {
+      "base": "small",
+      "map": "Sk-UrbanDuel",
+      "opponents": [
+       "generic",
+       "turtle"
+      ],
+      "rotation": 1
+     },
+     "result": {
+      "timeout": false,
+      "won": false
+     }
+    }
+   ],
+   "id": "grid1-1-1",
+   "root": "Sk-Rush",
+   "audit": {
+    "generic": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 2535,
+     "end_ms": 2922002,
+     "players": {
+      "1": {
+       "droids": 14
+      },
+      "2": {
+       "droids": 27
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "hover": {
+     "winner": 1,
+     "timeout": false,
+     "seed": 19705,
+     "end_ms": 1812002,
+     "players": {
+      "1": {
+       "droids": 22
+      },
+      "2": {
+       "droids": 10
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    },
+    "turtle": {
+     "winner": 2,
+     "timeout": false,
+     "seed": 25331,
+     "end_ms": 2133002,
+     "players": {
+      "1": {
+       "droids": 2
+      },
+      "2": {
+       "droids": 48
+      },
+      "3": {
+       "droids": 15
+      }
+     }
+    }
+   },
+   "peers": [
+    [
+     "hover",
+     {
+      "base": "small",
+      "map": "Sk-UrbanDuel",
+      "opponents": [
+       "generic",
+       "turtle"
+      ],
+      "rotation": 1
+     },
+     {
+      "won": false,
+      "timeout": false
+     }
+    ],
+    [
+     "turtle",
+     {
+      "base": "small",
+      "map": "Sk-UrbanDuel",
+      "opponents": [
+       "generic",
+       "turtle"
+      ],
+      "rotation": 1
+     },
+     {
+      "won": false,
+      "timeout": false
+     }
+    ]
+   ]
+  }
+ ]
+}

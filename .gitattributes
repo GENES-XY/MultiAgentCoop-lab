@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.gz binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+third_party/** -text
+*.ps1 text eol=crlf
