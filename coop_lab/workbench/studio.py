@@ -10,7 +10,7 @@ from statistics import mean
 from coop_lab import plugins, protocol
 from coop_lab.runner import save_json, strategy_specs
 from pilot.config import digest
-from . import study
+from . import challenges, study
 from .study_stats import grouped, inference
 
 EXAMPLES = {
@@ -147,6 +147,8 @@ def save_version(state, body):
         raise ValueError("名称限 1 至 80 个字符，修改说明限 500 个字符。")
     item = dict(_strategy(body), name=name)
     domain = body["domain"]
+    if body.get("challenge"):
+        challenges.validate(body["challenge"], domain)
     parent, hypothesis = body.get("parent"), body.get("hypothesis")
     if parent and not any(v["id"] == parent and v["domain"] == domain for v in state.assets("version")):
         raise ValueError("父版本与当前场景不匹配。")
@@ -165,6 +167,8 @@ def save_version(state, body):
     else:
         receipt["sample"] = body.get("sample", 0)
     receipt["hash"] = digest(check)
+    if body.get("challenge"):
+        receipt["challenge"] = body["challenge"]
     return state.asset("version", dict(domain=domain, strategy=strategy, parent=parent, hypothesis=hypothesis,
                                        note=body.get("note", ""), receipt=receipt))
 

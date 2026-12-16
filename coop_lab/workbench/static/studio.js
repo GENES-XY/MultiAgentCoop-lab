@@ -8,6 +8,7 @@
   };
   let scene="selector", kind="python", seq=0, saved=false, poll=0, cases=[], checked="", active=false;
   const drafts=new Map();
+  let slot=null, challenge=null, casesReady;
   const ids=["strategy-name","strategy-source","studio-note","studio-parent","studio-hypothesis","studio-case","studio-mask"];
   const draftKey=()=>scene+":"+kind;
   const choice=(id,items,empty,defaultId)=>{
@@ -21,8 +22,8 @@
   const jobLabel=j=>({id:j.id,name:domains[j.spec.domain]+" · "+j.spec.sender.name+" · "+(j.spec.live?"模型":"离线")+" · "+j.id.slice(-6)});
   const body=()=>({domain:scene,kind,source:$("strategy-source").value,name:$("strategy-name").value.trim(),
     parent:$("studio-parent").value||null,note:$("studio-note").value,hypothesis:$("studio-hypothesis").value||null,
-    ...(scene==="selector"?{key:$("studio-case").value}:{sample:+$("studio-case").value,mask:$("studio-mask").value})});
-  const previewSignature=()=>JSON.stringify([scene,kind,$("strategy-source").value,$("studio-case").value,$("studio-mask").value]);
+    challenge,...(scene==="selector"?{key:$("studio-case").value,slot}:{sample:+$("studio-case").value,mask:$("studio-mask").value})});
+  const previewSignature=()=>JSON.stringify([scene,kind,$("strategy-source").value,$("studio-case").value,slot,$("studio-mask").value]);
   const showChange=n=>(n>0?"+":"")+Number(n.toFixed(3));
   const fmt=(d,score)=>d==="shop"?"工期 "+(-score):d==="cli"?(score?"优化有效":"未达标"):(score?"独胜":"未独胜");
   const masks={full:"完整证据",no_result:"隐藏结果",no_condition:"隐藏条件"};
@@ -64,8 +65,21 @@
     $("studio-parent").value=$("studio-note").value=$("studio-hypothesis").value="";
     $("studio-mask").value="full";
   }
-  function edit(domain,type,record,key){
-    if(active)drafts.set(draftKey(),{saved,fields:Object.fromEntries(ids.map(id=>[id,$(id).value]))});
+  function origin(){
+    const bar=$("studio-origin");
+    bar.hidden=!challenge;
+    bar.innerHTML=challenge?`<a href="#challenges/${esc(challenge)}">← 返回挑战 #${esc(challenge)}</a>
+      <span>当前草稿 · 保存时记录挑战来源</span><button class="quiet-button" type="button">解除关联</button>`:"";
+    if(challenge)bar.querySelector("button").onclick=()=>{challenge=null;origin();};
+    const line=$("studio-slot");
+    line.hidden=slot===null;
+    line.innerHTML=slot===null?"":`<a href="#counterexamples/${esc($("studio-case").value)}/${slot+1}">反例库 · 划分 ${slot+1} ↗</a>
+      <button class="quiet-button" type="button">改用默认划分</button>`;
+    if(slot!==null)line.querySelector("button").onclick=()=>{slot=null;origin();preview();};
+  }
+  function edit(domain,type,record,key,entry){
+    if(active)drafts.set(draftKey(),{saved,slot,challenge,fields:Object.fromEntries(ids.map(id=>[id,$(id).value]))});
+    slot=challenge=null;
     active=true;
     scene=domain;
     const code=scene==="selector";
@@ -88,10 +102,14 @@
     saved=true;
     if(!record&&drafts.has(draftKey())){
       const draft=drafts.get(draftKey());
+      slot=draft.slot;
+      challenge=draft.challenge;
       saved=draft.saved;
       for(const [id,v] of Object.entries(draft.fields))$(id).value=v;
     }
     if(record){
+      challenge=record.receipt?.challenge||null;
+      slot=record.receipt?.slot??null;
       $("strategy-source").value=record.strategy.source;
       $("strategy-name").value=(record.strategy.name+" · 副本").slice(0,80);
       $("studio-parent").value=record.id||"";
@@ -100,7 +118,16 @@
       if(record.receipt?.mask)$("studio-mask").value=record.receipt.mask;
       if(record.receipt?.sample!=null)$("studio-case").value=String(record.receipt.sample);
     }
+    if(entry){
+      challenge=entry.id;
+      slot=entry.slot??null;
+      if(!code){
+        $("studio-case").value=String(entry.sample);
+        $("studio-mask").value=entry.mask;
+      }
+    }else if(key&&!record)slot=challenge=null;
     if(code&&cases.some(item=>item.id===key))$("studio-case").value=key;
+    origin();
     $("studio-metadata").open=Boolean(record?.id);
     clear();
     preview();
@@ -174,8 +201,9 @@
       const parent=selected(v.parent),h=state.hypotheses.find(h=>h.id===v.hypothesis);
       const job=finished().find(j=>j.spec.domain===scene&&(j.spec.version?j.spec.version===v.id:j.spec.sender.id===v.strategy.id));
       return `<div class="st-version"><div><strong>${esc(title(v))}</strong> <span class="tag">${esc(ui(v.strategy.kind))}</span>
-        <small>${parent?"基于 "+esc(title(parent))+"　":""}${h?"假设 · "+esc(h.title)+"　":""}${esc(v.note||"")}</small></div>
+        <small>${v.receipt?.challenge?"挑战 #"+esc(v.receipt.challenge)+"　":""}${parent?"基于 "+esc(title(parent))+"　":""}${h?"假设 · "+esc(h.title)+"　":""}${esc(v.note||"")}</small></div>
         <div class="toolbar">${job?`<button class="quiet-button" data-previous="${esc(job.id)}">查看结果</button>`:""}
+        ${v.receipt?.challenge?`<a class="ch-link" href="#community/new/${esc(v.id)}">提交社区</a>`:""}
         <button class="secondary" data-edit="${esc(v.id)}">编辑副本</button><button class="primary" data-apply="${esc(v.id)}">用于对照</button></div></div>`;
     }).join("")||'<p class="muted">当前场景还没有版本。试试上面的示例，调试通过后就能保存。</p>';
     if(old.length)$("strategies").insertAdjacentHTML("beforeend",`<details><summary>未绑定场景的旧策略（${old.length}）</summary>
@@ -214,6 +242,10 @@
     $("study-receiver").value="fixture";
     $("map-select").value="sample";
     $("cli-time").value="fixture";
+    if(v.receipt?.challenge){
+      $("study-roots").value="6";
+      $("study-reps").value="1";
+    }
     $("study-result").replaceChildren();
     $("study-history").value="";
     $("study-status").textContent="";
@@ -277,6 +309,7 @@
         if(!stillHere())return;
         $("selection-history").value=id;
         head.innerHTML=`<div class="titleline"><h2>${esc(r.strategy)} · 离线报告</h2><div class="toolbar">
+          ${job.spec.revision?.receipt?.challenge?`<a class="ch-link" href="#community/new/${esc(job.spec.version)}">提交社区 →</a>`:""}
           <button class="secondary" data-revise="${esc(id)}">编辑副本</button><button class="secondary" data-compare-job="${esc(id)}">对比其他版本</button>
           <a class="button secondary" href="/api/native-export?${query({job:id})}">导出报告与源码 ↓</a></div></div>`;
         selectionUI.report(target,r,(key,slot)=>api("/api/selector-replay",{job:id,key,slot}));
@@ -302,12 +335,14 @@
   function init(){
     cases=["6.13","9.4"].map(id=>({id,name:id}));
     edit(scene,kind);
-    initCases().catch(e=>toast(e.message));
+    casesReady=initCases().catch(e=>toast(e.message));
     $("studio-scene").onclick=e=>{
       const d=e.target.closest("[data-scene]")?.dataset.scene;
       if(d&&d!==scene)edit(d,"python");
     };
-    $("strategy-kind").onchange=e=>edit(scene,e.target.value);
+    $("strategy-kind").onchange=e=>edit(scene,e.target.value,null,null,challenge?{
+      id:challenge,sample:+$("studio-case").value,mask:$("studio-mask").value
+    }:null);
     for(const id of ["study-strategy","study-domain"]){
       $(id).addEventListener("change",()=>delete $("study-strategy").dataset.version);
     }
@@ -334,7 +369,8 @@
       if(!confirm("用当前场景的示例替换编辑区内容？已保存版本会保留。"))return;
       example();saved=true;preview();
     };
-    $("studio-case").onchange=$("studio-mask").onchange=$("preview-strategy").onclick=preview;
+    $("studio-case").onchange=()=>{slot=null;origin();preview();};
+    $("studio-mask").onchange=$("preview-strategy").onclick=preview;
     $("strategy-form").onsubmit=save;
     $("version-right").onchange=()=>comparisons();
     $("version-left").onchange=()=>{$("comparison-output").textContent="";};
@@ -371,5 +407,11 @@
       }
     }));
   }
-  window.studioUI={init,library,selection};
+  async function startChallenge(entry){
+    await casesReady;
+    if(entry.domain==="selector"&&!cases.some(c=>c.id===entry.key))throw new Error("题目列表未载入，请刷新重试。");
+    edit(entry.domain,"python",null,entry.key,entry);
+    location.hash="studio";
+  }
+  window.studioUI={init,library,selection,startChallenge};
 })();

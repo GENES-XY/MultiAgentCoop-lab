@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公开研究挑战 · Coop Lab</title>
+<link rel="stylesheet" href="/hub.css"><script defer src="/hub.js"></script>
+</head>
+<body>
+<header><div class="width bar">
+<a href="#home" class="brand" aria-label="Coop Lab 挑战进展"><svg viewBox="0 0 44 42" width="38" height="38" aria-hidden="true"><path d="M3 21 14 3h16L19 21l11 18H14z" fill="#4d49dc"/><path d="M26 21 34 8l8 13-8 13z" fill="#12aa96"/></svg>Coop<span>Lab</span></a>
+<nav id="tabs" aria-label="协作导航"></nav>
+<div class="row" id="account"></div>
+</div></header>
+<main id="stage" class="width"><p role="status">正在读取研究挑战…</p></main>
+<footer class="width">Coop Lab · 共享协作区<span id="mode"></span><span>离线评测　·　限当前任务和评测条件</span></footer>
+<dialog id="access" aria-labelledby="auth-title">
+<form id="credentials">
+<div class="spread"><h2 id="auth-title">登录协作区</h2><button type="button" id="close" aria-label="关闭">×</button></div>
+<p id="hint"></p>
+<label>公开账号名<input name="name" autocomplete="username" required maxlength="32" placeholder="中文、英文或数字"></label>
+<label>密码<input name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="10 至 128 位，请使用独立密码"></label>
+<p id="auth-error" role="alert"></p>
+<button type="submit" class="solid" id="sign">登录</button>
+<button type="button" id="switch" class="text">注册新账号</button>
+</form>
+</dialog>
+<div role="status" id="notice" hidden></div>
+</body>
+</html>

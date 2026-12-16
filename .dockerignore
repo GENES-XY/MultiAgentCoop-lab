@@ -1,0 +1,10 @@
+**
+!deploy/Dockerfile
+!cli_handoff/**/*.py
+!coop_lab/**/*.py
+!coop_lab/workbench/rts_sample.json
+!coop_lab/workbench/selector_data.json.gz
+!coop_search/**/*.py
+!pilot/**/*.py
+!research_pilots/**/*.py
+!rts_lab/**/*.py

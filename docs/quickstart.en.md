@@ -1,18 +1,22 @@
-# Coop Lab 1.0.0
+# Coop Lab 1.1.0
 
-[中文主页](../README.md) · [Download](https://github.com/GENES-XY/coop-lab/releases/tag/v1.0.0)
+[中文主页](../README.md) · [Download](https://github.com/GENES-XY/MultiAgentCoop-lab/releases/tag/v1.1.0)
 
 Coop Lab is a local workbench with a Chinese interface for comparing how agents communicate evidence and choose what to verify. You can change a rule, replay its decision on one example, and compare it against other policies on the same tasks.
 
 ## Run offline
 
-With Python 3.11 or later installed, extract `Coop-Lab-v1.0.0-portable.zip` and change into the folder containing `START_HERE.txt`. The portable build includes PyYAML. When using a Git checkout or GitHub's source archive, install `python -m pip install -r requirements.txt` first.
+With Python 3.11 or later installed, extract `Coop-Lab-v1.1.0-portable.zip` and change into the folder containing `START_HERE.txt`. The portable build includes PyYAML. When using a Git checkout or GitHub's source archive, install `python -m pip install -r requirements.txt` first.
 
 ```bash
 python -m coop_lab.workbench serve --port 8766
 ```
 
 Open [the strategy editor](http://127.0.0.1:8766/#studio) in a browser. Keep the terminal open. No GPU, Node.js, model credentials or paid inference are required for the offline examples.
+
+## Reproduce a teammate's experiment
+
+Each person runs a separate local workbench. Open [Community → Import](http://127.0.0.1:8766/#community/import) and preview the included [scheduling example](../examples/community-shop.json). Review the policy, import it, and click **启动独立复验** to rerun it locally. Inspect order 76100 to see how a reproducible strategy can still perform worse. Use **下载贡献包** to share a JSON file with your teammate. Local workspaces do not sync automatically.
 
 ## Try a policy
 

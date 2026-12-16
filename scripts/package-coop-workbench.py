@@ -15,7 +15,7 @@ def build():
     archive = subprocess.check_output(["git", "archive", "--format=zip", "HEAD"], cwd=root)
     with zipfile.ZipFile(io.BytesIO(archive)) as tree:
         files = {name: tree.read(name) for name in tree.namelist()
-                 if not name.endswith("/") and not name.startswith(".")}
+                 if not name.endswith("/") and (not name.startswith(".") or name == ".dockerignore")}
     init = files["coop_lab/__init__.py"].decode()
     version = re.search(r'^__version__ = "([0-9.]+)"$', init, re.M).group(1)
     name = "Coop-Lab-v" + version
@@ -31,12 +31,28 @@ def build():
 完整解压后，在这个文件夹打开终端。需要 Python 3.11 或更高版本。
 已附带 PyYAML {yaml.version} 纯 Python 模块与许可。离线运行无需安装依赖、GPU 或模型密钥。
 
+个人策略工作台
 python -m coop_lab.workbench serve --port 8766
 
 保持终端开启，浏览器打开 http://127.0.0.1:8766/#studio
 选择「代码核验」，调试一个案例，再点击「保存并跑 311 题」。
 也可以从 examples 目录上传不同策略。排程、RTS 和 CLI 离线接收者按规则决策。
 真实模型运行需要另行配置并明确启用。按 Ctrl+C 关闭服务。
+
+组员复验
+打开 http://127.0.0.1:8766/#community/import ，预览排程示例或选择组员发来的 JSON 贡献包。
+检查源码后校验并导入，填写署名，点击「启动独立复验」。用「下载贡献包」把复验回执发给组员。
+各自电脑上的记录不会自动同步。请保留 outputs/coop-lab/ 下的个人数据。
+
+可选 · 另开终端预览本机共享挑战协作区
+python -m coop_lab.hub
+
+打开 http://127.0.0.1:8768/#demo 可免登录查看排程复验。
+注册后可投稿。请另建审核账号，在同目录新终端运行下列命令，将名称换成实际账号。
+python -m coop_lab.hub reviewer --user "审核账号名"
+审核员重新登录后可进入审核台。审核员不能审核自己的贡献。
+协作区仅监听本机，适合离线验证。账号、实验和公开进展只在同一实例内共享。
+若计划接收外部投稿，请先阅读 docs/hub-deploy.zh-CN.md。默认预览不能作为公网入口。
 
 中文说明见 README.md 和 docs/guide.zh-CN.md。
 For an English quick start, see docs/quickstart.en.md.

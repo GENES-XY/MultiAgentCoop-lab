@@ -2,6 +2,7 @@
 (() => {
   const el = id => document.getElementById(id);
   const paths = {
+    challenge:"M8 4H3v4q0 5 6 5m7-9h5v4q0 5-6 5M7 2h10v6q0 7-5 7T7 8ZM12 15v6m-5 0h10",
     home:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
     compass:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 8l-2.6 5.4L8 16l2.6-5.4z",
     graph:"M3 3v18h18 M8 16v-4m5 4V6m5 10V9",
@@ -37,6 +38,7 @@
 
   const navGroups = [
     {overview:"研究总览"},
+    {challenges:"研究挑战",counterexamples:"反例库",community:"社区贡献"},
     {verification:"代码核验",battle:"即时战略",schedule:"车间排程",cli:"命令行排障"},
     {studio:"策略调试","selector-lab":"代码核验",experiments:"命令行实验","native-scenes":"原生场景",study:"跨场景对照",queue:"运行管理"},
     {results:"代码核验结果",microscope:"协作显微镜"},
@@ -280,6 +282,8 @@
     if(page==="overview")preview().catch(e=>el("preview-slots").textContent="读取失败 · "+e.message);
     if(page==="verification")window.openVerification(key,slot).catch(e=>toast("案例读取失败："+e.message));
     if(page==="results")findings().catch(e=>toast(e.message));
+    if(page==="challenges"||page==="counterexamples")challengeUI.open(page,key,slot);
+    if(page==="community")communityUI.open(key,slot);
     if(page==="schedule"){shop("unknown");orderView().catch(e=>toast(e.message));}
     if(page==="battle")battle();
     if(page==="cli")cliCase("saved");

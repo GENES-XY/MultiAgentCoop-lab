@@ -15,7 +15,7 @@ from pilot.config import digest
 from .catalog import Catalog, redact, sha
 from .state import State
 from .worker import probes
-from . import scenarios, shop_exchange, rts_exchange, rts_agent, rts_batch, study, studio, selector
+from . import scenarios, shop_exchange, rts_exchange, rts_agent, rts_batch, study, studio, selector, challenges, community
 
 
 STUDIO_EXAMPLE = '''def organize(packet):
@@ -116,7 +116,8 @@ def make_server(root, port=8766, allow_study_live=False):
             try:
                 if route.path in {"/", "/app.js", "/style.css", "/lab.js", "/lab.css",
                                    "/studio.js", "/studio.css", "/influence.js", "/influence.css",
-                                   "/selection.js", "/selection.css",
+                                   "/selection.js", "/selection.css", "/challenges.js", "/challenges.css",
+                                   "/community.js", "/community.css",
                                    "/verify.js", "/verify.css", "/scenes.js", "/scenes.css",
                                    "/one-check.json", "/schedule.json", "/battle-arena.jpg"}:
                     name = "index.html" if route.path == "/" else route.path[1:]
@@ -124,6 +125,20 @@ def make_server(root, port=8766, allow_study_live=False):
                             ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
                             ".jpg": "image/jpeg"}[Path(name).suffix]
                     return self.respond((static / name).read_bytes(), kind=kind)
+                if route.path == "/api/challenges":
+                    return self.respond(challenges.catalogue())
+                if route.path == "/api/community":
+                    return self.respond(community.board(state))
+                if route.path == "/api/community-sample":
+                    return self.respond(json.loads((Path(__file__).resolve().parents[2] / "examples" / "community-shop.json").read_bytes()))
+                if route.path == "/api/community-proof":
+                    return self.respond(community.proof(state, q["ref"]))
+                if route.path == "/api/community-export":
+                    return self.respond(community.export(state, q["ref"]))
+                if route.path == "/api/community-losses":
+                    return self.respond([dict(e, hash=digest(e)) for e in community.losses(state, q["ref"])])
+                if route.path == "/api/counterexample":
+                    return self.respond(challenges.replay(q["key"], int(q["slot"])))
                 if route.path == "/api/state":
                     strategies = [{"id": k, "name": v, "kind": "builtin"} for k, v in protocol.ARMS.items()]
                     for p in sorted((state.root / "strategies").glob("*.json")):
@@ -224,6 +239,14 @@ def make_server(root, port=8766, allow_study_live=False):
                 if not isinstance(body, dict):
                     raise ValueError("Object required")
                 path = urlsplit(self.path).path
+                if path == "/api/community-submit":
+                    return self.respond(community.submit(state, body), 201)
+                if path == "/api/community-prepare":
+                    return self.respond(community.prepare(state, body), 201)
+                if path == "/api/community-example":
+                    return self.respond(community.example(state, body), 201)
+                if path == "/api/community-import":
+                    return self.respond(community.receive(state, body), 201)
                 if path == "/api/studio-preview":
                     return self.respond(studio.preview(body))
                 if path == "/api/studio-version":
@@ -311,7 +334,7 @@ def make_server(root, port=8766, allow_study_live=False):
                     body["evidence_label"] = "历史导入；未由本平台重新执行"
                     return self.respond(state.asset("archive", body), 201)
                 self.respond({"error": "Not found"}, 404)
-            except (ValueError, KeyError, OSError, TypeError) as exc:
+            except (ValueError, KeyError, OSError, TypeError, RecursionError) as exc:
                 self.respond({"error": str(exc)[:500]}, 400)
 
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)

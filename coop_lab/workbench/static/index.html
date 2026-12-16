@@ -9,6 +9,8 @@
 <script defer src="/verify.js"></script><script defer src="/scenes.js"></script>
 <link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/selection.css"><link rel="stylesheet" href="/influence.css">
 <script defer src="/selection.js"></script><script defer src="/influence.js"></script><script defer src="/studio.js"></script>
+<link rel="stylesheet" href="/challenges.css"><script defer src="/challenges.js"></script>
+<link rel="stylesheet" href="/community.css"><script defer src="/community.js"></script>
 </head>
 <body>
 <header class="mast"><div class="mast-inner">
@@ -17,18 +19,19 @@
 Coop<span>Lab</span></a>
 <nav id="top-links" aria-label="主要导航">
 <a href="#overview" data-icon="home">研究总览</a>
+<a href="#challenges" data-icon="challenge">挑战大厅</a>
 <a href="#verification" data-icon="compass">实验探索</a>
 <a href="#studio" data-icon="edit">策略工作台</a>
 <a href="#results" data-icon="graph">实验分析</a>
 <a href="#archives" data-icon="files">研究档案</a>
 </nav>
-<div class="system"><span class="local"><i class="dot"></i>本地工作区 · v1.0.0</span>
+<div class="system"><span class="local"><i class="dot"></i>本地工作区 · v1.1.0</span>
 <button id="refresh" class="quiet-button" aria-label="刷新实验数据" title="刷新实验数据" data-icon="refresh"></button></div>
 </div></header>
 <main>
 <div id="subnav" hidden></div>
 <section id="overview" class="page">
-<div class="titleline"><h1>研究总览</h1><a class="button primary" href="#studio" data-icon="plus">新建策略</a></div>
+<div class="titleline"><h1>研究总览</h1><div class="action-row"><a class="button secondary" href="#challenges" data-icon="challenge">研究挑战</a><a class="button primary" href="#studio" data-icon="plus">新建策略</a></div></div>
 <div class="spotlight">
 <div class="spot-copy">
 <div class="spot-kicker"><span data-icon="spark">精选实验</span> LiveCodeBench</div>
@@ -108,7 +111,11 @@ Coop<span>Lab</span></a>
 <div class="section-title"><h2>同起点 · 双侧过程</h2><span>选择案例和重复，查看实际行为</span></div><div class="selectors"><label>任务与重复<select id="case"></select></label><label>左侧策略<select id="left"></select></label><label>右侧策略<select id="right"></select></label></div><div id="difference" class="difference"></div><div class="pair"><article id="trace-left" class="card"></article><article id="trace-right" class="card"></article></div>
 <details class="card"><summary>原始统计、区间与分析边界</summary><pre id="raw-report"></pre></details><div class="toolbar"><button id="mine" class="secondary">将差异案例整理到开发探索池</button><span class="muted">保留完整筛选来源；不作为独立验证集</span></div></div></section>
 
+<section id="challenges" class="page" hidden aria-label="研究挑战大厅"></section>
+<section id="counterexamples" class="page" hidden aria-label="反例库"></section>
+<section id="community" class="page" hidden aria-label="社区贡献"></section>
 <section id="studio" class="page" hidden>
+<div id="studio-origin" hidden></div>
 <div class="titleline"><h1>调试你的策略</h1><div class="toolbar"><button class="quiet-button" id="goto-library">我的版本</button><button class="secondary" id="goto-comparison">对比两次实验</button></div></div>
 <div id="studio-scene" role="group" aria-label="选择策略作用场景">
 <button data-scene="selector" aria-pressed="true">代码核验<small>选择一次核验机会</small></button>
@@ -132,6 +139,7 @@ Coop<span>Lab</span></a>
 </form>
 <section class="card" id="studio-debug"><div class="studio-head"><h2>2　检查一次决策</h2><span class="tag">离线 · ¥0</span></div>
 <div class="studio-fields"><label>调试案例<select id="studio-case"></select></label><label id="mask-field">可用证据<select id="studio-mask"><option value="full">完整证据</option><option value="no_result">隐藏结果</option><option value="no_condition">隐藏条件</option></select></label></div>
+<div id="studio-slot" hidden></div>
 <div id="preview-summary" role="status"></div><div id="studio-trace"></div>
 <details id="raw-preview" hidden><summary>检查原始输入、输出与判定</summary><pre id="preview-output"></pre></details></section>
 </div>

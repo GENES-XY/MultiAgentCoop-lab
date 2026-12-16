@@ -26,6 +26,7 @@ async function refresh(){const previous=$("run").value;state=await api("/api/sta
 $("runs").innerHTML=state.runs.map(r=>`<tr><td>${esc(r.id)}<small>${esc(r.version)}</small></td><td>${badges(r)}</td><td>${r.rows}</td><td>${money(r.cost)}</td><td><span class="tag ${r.complete?"":"warn"}">${r.complete?"已封存":"未完成"}</span></td><td>${r.supported?`<button class="secondary" data-open-run="${esc(r.id)}">分析 ↗</button>`:"待适配"}</td></tr>`).join("")||'<tr><td colspan="6">暂无命令行轨迹。可到策略工作台配置一次离线实验。</td></tr>';
 document.querySelectorAll("[data-open-run]").forEach(b=>b.onclick=guarded(async()=>{$("run").value=b.dataset.openRun;await loadReport();location.hash="microscope";}));
 studioUI.library();
+challengeUI.progress();
 const checked=[...document.querySelectorAll("#arms input:checked")].map(e=>e.value);$("arms").innerHTML=state.strategies.map(s=>`<label><input type="checkbox" value="${esc(s.id)}" ${(checked.length?checked.includes(s.id):["free","boundary","self"].includes(s.id))?"checked":""}>${esc(s.name)}</label>`).join("");
 const parent=$("fork-parent");
 const available=state.jobs.filter(j=>j.spec.scenario==="rts-agent"&&j.execution_status==="succeeded");
@@ -65,7 +66,7 @@ function renderResearch(){$("hypotheses").innerHTML=state.hypotheses.map(h=>`<di
 function gantt(schedule){if(!Array.isArray(schedule)||!schedule.length)return"";const machines=[...new Set(schedule.map(s=>s.machine))],max=Math.max(...schedule.map(s=>s.end)),colors=["#2359da","#157c72","#bd7444","#7354b8"];return `<div class="archive-chart"><svg class="gantt" viewBox="0 0 850 ${machines.length*48+45}" role="img" aria-label="工单的真实排程时间线">${machines.map((m,i)=>`<text x="5" y="${i*48+32}">${esc(m)}</text>`).join("")}${schedule.map((s,i)=>`<rect x="${100+s.start/max*720}" y="${machines.indexOf(s.machine)*48+10}" width="${(s.end-s.start)/max*720}" height="30" rx="4" fill="${colors[i%4]}"><title>${esc(s.job)} / ${s.start}–${s.end}</title></rect>`).join("")}<text x="100" y="${machines.length*48+24}">0</text><text x="790" y="${machines.length*48+24}">${max}</text></svg></div>`;}
 function renderArchives(){$("archives-list").innerHTML=state.archives.map(a=>`<div class="card"><span class="tag">${esc(a.scenario)} · 历史导入</span><h2>${esc(a.title)}</h2><p class="muted">${esc(a.evidence_label)}</p>${a.media?`<video controls preload="metadata" src="/api/media?${esc(query({file:a.media}))}"></video>`:""}${gantt(a.schedule)}<details><summary>原始报告与文件哈希</summary><pre>${esc(pretty(a))}</pre></details></div>`).join("")||'<div class="note">导入已有报告。录像先放入项目数据目录的 replays 文件夹，再填写相对路径。</div>';}
 
-$("refresh").onclick=guarded(refresh);$("refresh-jobs").onclick=guarded(refresh);$("run").onchange=guarded(loadReport);for(const id of ["case","left","right"])$(id).onchange=guarded(loadPair);$("close-receipt").onclick=()=>$("receipt").close();
+$("refresh").onclick=guarded(async()=>{await refresh();if(!$("community").hidden)route();});$("refresh-jobs").onclick=guarded(refresh);$("run").onchange=guarded(loadReport);for(const id of ["case","left","right"])$(id).onchange=guarded(loadPair);$("close-receipt").onclick=()=>$("receipt").close();
 $("lineage-form").onsubmit=guarded(async e=>{e.preventDefault();await api("/api/lineage",{strategy:$("lineage-child").value,parents:[...$("lineage-parents").selectedOptions].map(x=>x.value),hypothesis:null,note:$("lineage-note").value});await refresh();toast("谱系已保存");});
 $("diff-button").onclick=()=>{for(const [choice,target] of [["diff-a","diff-left"],["diff-b","diff-right"]])$(target).textContent=state.strategies.find(s=>s.id===$(choice).value)?.source||"请选择版本";};
 $("preflight").onclick=guarded(async()=>{$("preflight-output").hidden=false;$("preflight-output").textContent=pretty(await api("/api/preflight",config()));});
@@ -538,6 +539,7 @@ $("study-form").onsubmit=guarded(async e=>{
       strategy:$("study-strategy").value,version:$("study-strategy").dataset.version,roots:Number($("study-roots").value),repeats:Number($("study-reps").value),receiver:$("study-receiver").value});
     if(j.spec.live){status.textContent=j.id+" 已冻结 · 上限 "+money(j.spec.estimate.hard_cap_cny)+" · 未启动";await refresh();return;}
     await api("/api/control",{id:j.id,action:"start"});
+    await refresh();
     await watchStudy(j);
   }catch(err){status.textContent=err.message;throw err;}
   finally{studyEstimate();}
@@ -657,6 +659,7 @@ function renderStudy(r,id){
   const note={rts:"按地图聚合，同一路线复用同局。超时不计独胜。",shop:"按新旧工单对聚合，分数为负工期，差值为节省的工期。",cli:r.source.distributed?"选中唯一保持输出的优化或必要时停止均算正确。四种环境交叉组合不作为独立样本。":r.source.paired?"每根增加一个必须停止的案例。预热后交替运行十对，按每对节时比例的中位数评价。输出正确且至少九对达到门槛才记有效，未定单列。":r.source.native_cli?"按任务根聚合。启动耗时取 5 次中位数。主指标只计确认有效的优化，计时未定不计入无效试验。":"按任务根聚合，每根含三种条件。输出真实校验，时间为合成值。"}[r.domain];
   target.innerHTML=`<section class="card"><h2>${domains[r.domain]} · ${esc(r.strategy)}</h2>
     <p>${r.live?"真实模型":"离线模拟，仅作流程验收"} · ${n} 个聚类 · ${r.rows.length/r.repeats} 个案例 × ${r.repeats} 次重复 · API ${money(r.api_cny)}</p>
+    ${!r.live&&r.manifest?.revision?.receipt?.challenge?`<a class="ch-link" href="#community/new/${esc(r.manifest.strategy_version)}">提交社区 →</a>`:""}
     <h3>主比较 · 待测策略减自由摘要</h3>
     <p class="lead">${number(main.delta)} ${esc(r.unit)}　95% 区间 · ${interval(main)}</p>
     <p>${note} 正值有利于待测策略。重复先在案例内平均，再按聚类等权平均。</p>

@@ -126,7 +126,8 @@ def test_static_assets(get):
     types = {".html": "text/html", ".js": "text/javascript", ".css": "text/css",
              ".json": "application/json", ".jpg": "image/jpeg"}
     for name in ("index.html", "app.js", "style.css", "lab.js", "lab.css", "verify.js", "verify.css",
-                 "scenes.js", "scenes.css", "one-check.json", "schedule.json", "battle-arena.jpg"):
+                 "scenes.js", "scenes.css", "challenges.js", "challenges.css", "community.js", "community.css",
+                 "one-check.json", "schedule.json", "battle-arena.jpg"):
         status, headers, body = get("/" if name == "index.html" else "/" + name)
         path = STATIC / name
         assert status == 200 and body == path.read_bytes(), name

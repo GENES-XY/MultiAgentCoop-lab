@@ -1,0 +1,56 @@
+{
+  "format": "coop-lab-contribution-1",
+  "items": [
+    {
+      "author": "示例作者",
+      "challenge": "003",
+      "id": "29c99a96ac20005e8036d1ae1c39b22a54d38bd79010cbb7c1ae36236dd76651",
+      "kind": "strategy",
+      "note": "始终优先分享编号 E1 的记录。这个简单规则用于练习复验与报告失败案例。",
+      "result": {
+        "base": "153.333333",
+        "cost": "82.666667",
+        "decisions": "c011c4dfb99ec0c57030f748e23c712b2243127469875377536b7ea6f90203ce",
+        "design": "74a029cf22320408faba10f516c725c12ab6d9de2a1cef611c77ad68fd819c97",
+        "quality": "pass",
+        "score": "227.000000"
+      },
+      "strategy": {
+        "kind": "python",
+        "name": "排程示例 · 固定选择 E1",
+        "source": "def organize(packet):\n    return {\"instruction\":\"先看另一种方案\", \"evidence_ids\":[\"E1\"]}\n"
+      }
+    },
+    {
+      "author": "示例复验者",
+      "challenge": "003",
+      "evidence": {
+        "actual": "long",
+        "against": "full/free",
+        "better": "ready",
+        "key": "76100",
+        "loss": 109
+      },
+      "id": "f1ea2d037a8695058e8c4823c1090734183e471d0246b63045ded95e7fd5073c",
+      "kind": "example",
+      "note": "工单 76100 中，投稿策略选择最长工序优先，工期比自由摘要推荐的最早可开工优先长。",
+      "ref": "29c99a96ac20005e8036d1ae1c39b22a54d38bd79010cbb7c1ae36236dd76651"
+    },
+    {
+      "id": "783a7f91dd626d7042f573188e4987e55a7c3a218ccf36c465db61f285e54a6e",
+      "kind": "review",
+      "author": "示例复验者",
+      "challenge": "003",
+      "ref": "29c99a96ac20005e8036d1ae1c39b22a54d38bd79010cbb7c1ae36236dd76651",
+      "result": {
+        "design": "74a029cf22320408faba10f516c725c12ab6d9de2a1cef611c77ad68fd819c97",
+        "decisions": "c011c4dfb99ec0c57030f748e23c712b2243127469875377536b7ea6f90203ce",
+        "quality": "pass",
+        "score": "227.000000",
+        "base": "153.333333",
+        "cost": "82.666667"
+      }
+    }
+  ],
+  "checksum": "f8c8ab744da4f0ad6ba133f84231ab4c9deb0199c3c0bcc74da5f0f93d2e70a5"
+}
