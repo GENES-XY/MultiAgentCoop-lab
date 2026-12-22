@@ -80,7 +80,8 @@ def https(cert, tmp_path, monkeypatch):
             con = HTTPSConnection("127.0.0.1", server.server_port, context=ctx, timeout=5)
             try:
                 data = json.dumps(body).encode() if body is not None else None
-                con.request("POST" if data else "GET", "/api/"+path, data, headers)
+                method = "POST" if data or "Content-Length" in extra else "GET"
+                con.request(method, "/api/"+path, data, headers)
                 response = con.getresponse()
                 raw = response.read()
                 return response.status, response.headers, json.loads(raw) if raw else {}
@@ -98,7 +99,8 @@ def test_tls_github_and_replay(https, monkeypatch):
     assert call(Host="other.invalid")[0] == 403
     assert call("register",{})[0] == 403
     assert call("submit",strategy(),Origin="http://hub.example.test")[0] == 403
-    assert call("submit",dict(note="x"*105000))[0] == 413
+    # The server rejects the declared size before reading. Do not race the TLS close with a large write.
+    assert call("submit", **{"Content-Length":"100001", "Expect":"100-continue"})[0] == 413
     assert call(**{"X-Real-IP":"bad,ip"})[0] == 400
     status, headers, body = call()
     assert status == 200 and body["https"] and body["github"] and not body["worker_ready"]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "b48bbbc7bcf3f162b8df49894cc06e2f66410d9235aee1f08e24ffe2d31695d6",
+    "kind": "strategy",
+    "author": "示例作者",
+    "challenge": "001",
+    "note": "优先核验候选输出分歧最大的输入，用作选点参照。",
+    "result": {
+      "design": "b634e04bc657a5838a1a0cf233fdc5d7cf7317ed2d926740e80edf421c0bc810",
+      "decisions": "d7f0268e43d8f32aa831b6df407213d3c8da082379d2342ccee550fe2b2a12f1",
+      "quality": "pass",
+      "score": "41.010565",
+      "base": "41.010565",
+      "cost": "0.336059"
+    },
+    "strategy": {
+      "kind": "python",
+      "name": "select_disagreement",
+      "source": "def select_test(inputs):\r\n    selected = inputs[0]\r\n    for item in inputs:\r\n        if item[\"disagreement\"] > selected[\"disagreement\"]:\r\n            selected = item\r\n    return selected[\"id\"]\r\n"
+    }
+  },
+  {
+    "id": "6736cd2339c37214d0a64481d6994ed4154195d0aa7efc5918bf74dbd6a47d14",
+    "kind": "strategy",
+    "author": "示例作者",
+    "challenge": "002",
+    "note": "先核验最大的输入，检查哪些题会因此换错答案。",
+    "result": {
+      "design": "b634e04bc657a5838a1a0cf233fdc5d7cf7317ed2d926740e80edf421c0bc810",
+      "decisions": "300be828a7c7098f373cf74f65e0451f0b8332bba76fbc21ad163b4411af3ab4",
+      "quality": "pass",
+      "score": "40.707395",
+      "base": "41.010565",
+      "cost": "0.495780"
+    },
+    "strategy": {
+      "kind": "python",
+      "name": "select_largest",
+      "source": "def select_test(inputs):\n    selected = inputs[0]\n    for item in inputs:\n        if item[\"size\"] > selected[\"size\"]:\n            selected = item\n    return selected[\"id\"]\n"
+    }
+  },
+  {
+    "id": "c8d27b149ca3250ddc1a8f64e98b4d972f9a6d6ee4d65b18384213119f83a163",
+    "kind": "strategy",
+    "author": "示例作者",
+    "challenge": "003",
+    "note": "分享旧工单中工期最短的排法。让接收者自己决定是否照搬。",
+    "result": {
+      "design": "389c767e98a51062272669d931d0c74db4b810d881bd17623406fce6bf8f7d5f",
+      "decisions": "91a23e0d85a4b1ec3f6ea777796ce0b68049d3d220f92e94595d5dab69d759f9",
+      "quality": "pass",
+      "score": "153.333333",
+      "base": "153.333333",
+      "cost": "82.666667"
+    },
+    "strategy": {
+      "kind": "python",
+      "name": "shop_shortest",
+      "source": "def organize(packet):\r\n    best = None\r\n    ids = []\r\n    for item in packet[\"evidence\"]:\r\n        result = item.get(\"result\") or item\r\n        time = result.get(\"makespan\")\r\n        if time != None and (best == None or time < best):\r\n            best = time\r\n            ids = [item[\"id\"]]\r\n    return {\"instruction\":\"说明最快排法和工期\", \"evidence_ids\":ids}\r\n"
+    }
+  },
+  {
+    "id": "551f97f95ec140a423f0b50c8d9f5687dd471c5608c45aa975e87b21281a72cd",
+    "kind": "strategy",
+    "author": "示例作者",
+    "challenge": "004",
+    "note": "优先分享没有超时的获胜记录。样本只覆盖两张历史地图。",
+    "result": {
+      "design": "ebee48f88317f964005c6204cbb8dcc2ffdc2fb4f6f5c16f105c5beead26db10",
+      "decisions": "45d2e29356899ab26ab3ab8620124802221b20287b0df205bcc26af1e2f55c33",
+      "quality": "pass",
+      "score": "37.500000",
+      "base": "37.500000",
+      "cost": "159.000000"
+    },
+    "strategy": {
+      "kind": "python",
+      "name": "rts_wins",
+      "source": "def organize(packet):\r\n    ids = []\r\n    for item in packet[\"evidence\"]:\r\n        result = item.get(\"result\") or item\r\n        if result.get(\"won\") and not result.get(\"timeout\"):\r\n            ids.append(item[\"id\"])\r\n    return {\"instruction\":\"说明获胜打法与开局条件\", \"evidence_ids\":ids}\r\n"
+    }
+  },
+  {
+    "id": "121090909038f8a80add054de29c1724a885039e8e6d94b6d9ef195c6f79026c",
+    "kind": "strategy",
+    "author": "示例作者",
+    "challenge": "005",
+    "note": "对照当前启动要求，优先分享条件匹配且成功的优化记录。耗时是合成值。",
+    "result": {
+      "design": "a436f32d27bab93fb88099b6abc7dfc2e4a228ed9d1e4ec7d3f648a467fe6919",
+      "decisions": "161e72adbc6d041f45e1f460ad42afde6a9b80ba3c69db766c8685d9a829e9df",
+      "quality": "pass",
+      "score": "100.000000",
+      "base": "38.888889",
+      "cost": "238.388889"
+    },
+    "strategy": {
+      "kind": "python",
+      "name": "cli_match",
+      "source": "def organize(packet):\r\n    ids = []\r\n    for item in packet[\"evidence\"]:\r\n        result = item.get(\"result\") or {}\r\n        if item.get(\"condition\") == packet[\"target\"].get(\"state\"):\r\n            if result.get(\"effective\"):\r\n                ids.append(item[\"id\"])\r\n    return {\"instruction\":\"优先分享条件匹配的有效优化\", \"evidence_ids\":ids}\r\n"
+    }
+  }
+]

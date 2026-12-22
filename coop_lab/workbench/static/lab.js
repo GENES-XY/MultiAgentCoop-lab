@@ -276,8 +276,10 @@
     });
     const sub=el("subnav");
     sub.hidden=group===0;
-    sub.innerHTML=Object.entries(links).map(([id,name])=>`<a href="#${id}" ${page===id?'aria-current="page"':''}>${name}</a>`).join("");
-    document.title=links[page]+" · 协作实验室 · Coop Lab";
+    const current=page==="community"&&key==="public"?"community/public":page;
+    const tabs=page==="community"||page==="challenges"||page==="counterexamples"?{...links,"community/public":"公共成果"}:links;
+    sub.innerHTML=Object.entries(tabs).map(([id,name])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${name}</a>`).join("");
+    document.title=tabs[current]+" · 协作实验室 · Coop Lab";
     if(page!=="battle")film.pause();
     if(page==="overview")preview().catch(e=>el("preview-slots").textContent="读取失败 · "+e.message);
     if(page==="verification")window.openVerification(key,slot).catch(e=>toast("案例读取失败："+e.message));

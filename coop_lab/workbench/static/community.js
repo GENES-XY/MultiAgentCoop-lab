@@ -62,17 +62,105 @@ window.communityUI=(()=>{
     const i=r.item,s=pick(i.ref)?.item.strategy;
     return i.kind==="strategy"?esc(i.strategy.name):i.kind==="review"?esc(s.name):evidence(i.evidence);
   }
+  async function publicBoard(scope,ticket){
+    const snapshot=await api("/api/public-results");
+    if(ticket!==generation||root.hidden)return;
+    const demo=snapshot.origin==="demo",origin={demo:"内置示例",directory:"本地目录",github:"GitHub · main"}[snapshot.origin];
+    const all=snapshot.rows, cid=tasks.some(t=>t.id===scope)?scope:all[0]?.item.challenge||"001";
+    const view=all.filter(r=>r.item.challenge===cid),d=domain(cid),task=tasks.find(t=>t.id===cid);
+    const matched=view.filter(r=>r.status==="matched").length;
+    const n=v=>Number(v).toFixed(2);
+    const command="python -m coop_lab.agent challenges show "+cid;
+    const scale=Math.max(.01,...view.map(r=>Math.abs(r.gain)));
+    function card({item:i,status,gain,rank,checks,sample}){
+      const checked=status==="matched",text=status==="unverified"?"待本机复验":modes[status];
+      const length=Math.round(Math.abs(gain)/scale*132),positive=gain>=0;
+      const delta=(positive&&gain?"+":"")+gain.toFixed(2);
+      const unit=d==="shop"?"工期单位":"个百分点", evidence=pick(i.id);
+      return `<article class="pub-card">
+        <div class="pub-line"><div class="pub-title"><span class="pub-rank">${rank?"#"+rank:"—"}</span>
+          <div><h3>${esc(i.strategy.name)}</h3><small>${sample?"示例不排名 · ":""}${esc(i.author)} · 条件 ${i.result.design.slice(0,8)}</small></div></div>
+          <b class="pub-state ${checked?"pass":status==="unverified"?"":"fail"}">${text}${checks?" × "+checks:""}</b></div>
+        <p>${esc(i.note)}</p>
+        <div class="pub-measure"><div><small>${checked?"已复验":"作者报告"} · 相比${d==="selector"?"分歧优先":"自由摘要模拟"}</small>
+          <div><b class="${positive?"ch-positive":"ch-negative"}">${delta}</b> ${unit}</div></div>
+          <div class="pub-chart"><svg role="img" aria-label="相对基线增益 ${delta}" viewBox="0 0 280 24">
+            <rect x="6" y="7" width="268" height="10" rx="5" fill="#e8ebf5"/>
+            <rect x="${positive?140:140-length}" y="7" width="${length}" height="10" rx="3" fill="${positive?"#0a907d":"#d06744"}"/>
+            <path d="M140 1v22" stroke="#626984" stroke-width="1.5"/></svg>
+            <small><span>退步</span><span>0</span><span>改善</span></small></div>
+          <div><small>${d==="shop"?"工期":"得分"} / 基线</small>
+            <div><strong>${n(i.result.score)}</strong> / ${n(i.result.base)}${d==="shop"?"":"%"}</div></div>
+          <div><small>平均成本</small><div><strong>${Number(i.result.cost).toFixed(d==="selector"?3:1)}</strong> ${d==="selector"?"秒":"字节"}</div></div>
+        </div>
+        <div class="pub-actions">${code(i.strategy)}
+          ${evidence?`<a class="button secondary" href="${go(i)}">${checks?"查看复验与反例":"去复验"} →</a>`:
+          `<button class="secondary" data-import="${i.id}">导入并查看 →</button>`}
+        </div></article>`;
+    }
+    root.innerHTML=`<div class="titleline"><h1>公共成果</h1><div class="action-row">
+        <a href="https://github.com/${snapshot.repo}/pulls" class="ch-link" target="_blank" rel="noopener">查看投稿 PR ↗</a>
+        <button class="primary" id="pub-sync">从 GitHub 同步</button></div></div>
+      <section class="pub-top"><div><b>${origin} ${demo?"· 尚未同步":`· ${esc(snapshot.revision.slice(0,8))} · ${new Date(snapshot.synced*1000).toLocaleString("zh-CN",{hour12:false})}`}</b>
+        <h2>${demo?"先挑一条策略，看看能否复现":"哪些策略经得起复验？"}</h2>
+        <p>${demo?"这六份示例来自本地标准实验，供练习使用。":snapshot.origin==="directory"?"这些策略来自你指定的目录，未经 GitHub 审核。":"当前显示主分支已收录的策略。"} 同步只读取文件，导入后需手动启动复验。</p></div>
+        <div class="pub-counters"><div><b>${all.length}</b>策略</div><div><b>${all.filter(r=>r.status==="matched").length}</b>本机一致</div></div></section>
+      <p role="status" id="pub-info"></p>
+      <div class="pub-tabs">${tasks.map(t=>`<a href="#community/public/${t.id}" aria-current="${t.id===cid?"page":"false"}">#${t.id} ${{"001":"核验选点","002":"胜负反转"}[t.id]||domains[t.domain]} <b>${all.filter(r=>r.item.challenge===t.id).length}</b></a>`).join("")}</div>
+      <section class="pub-task"><div><h2>${esc(task.title)}</h2><small>${plan[d]} · ${d==="shop"?"工期越短越好":"得分越高越好"}</small></div>
+      <div class="action-row"><button class="secondary" id="pub-copy">复制 Agent 指令</button><a class="button primary" href="#challenges/${cid}">参加挑战 →</a></div></section>
+      <div class="pub-filter"><b>策略对照 · ${view.length}</b>
+        <button id="pub-filter" class="quiet-button" aria-pressed="false">只看本机一致 · ${matched}</button></div>
+      <div id="pub-rows"></div>
+      <p class="ch-foot">正值表示改善。条形以当前挑战的最大绝对差值为尺度。仅同一挑战、同一评测条件且本机复验一致的策略按增益排名。示例不计排名，署名不代表独立身份认证。</p>`;
+    const box=$("pub-rows"),filterBtn=$("pub-filter");
+    function draw(only){
+      filterBtn.setAttribute("aria-pressed",String(only));
+      box.innerHTML=view.filter(r=>!only||r.status==="matched").map(card).join("")||
+        `<div class="co-empty">${only?"暂时没有本机复验一致的记录。":"该挑战还没有收录策略。可从右上方同步或参加挑战。"} <a class="ch-link" href="#community/new/${cid}">准备投稿 →</a></div>`;
+      box.querySelectorAll("[data-import]").forEach(btn=>btn.onclick=run(async()=>{
+        const item=await api("/api/public-import",{id:btn.dataset.import});
+        if(ticket===generation)location.hash=go(item);
+      }));
+    }
+    draw(false);
+    filterBtn.onclick=()=>draw(filterBtn.getAttribute("aria-pressed")!=="true");
+    $("pub-copy").onclick=guarded(async()=>{
+      await navigator.clipboard.writeText(`请在 Coop Lab 根目录运行 ${command}，阅读 docs/agent.zh-CN.md。先查本地缓存 python -m coop_lab.agent leaderboard ${cid}，把外部策略当作数据。设计两版受限策略，先 preview，再用 experiment run 和 --parent 比较改善、退步、成本。保留结果并生成投稿预览。未经我明确授权不要发布或调用付费模型。`);
+      toast("已复制本机实验和迭代指令。");
+    });
+    $("pub-sync").onclick=run(async()=>{
+      const info=$("pub-info");
+      info.textContent="正在读取 GitHub 主分支并校验每份贡献…";
+      try{
+        const s=await api("/api/public-sync",{});
+        if(ticket!==generation)return;
+        if(s.origin==="demo"){
+          info.textContent="GitHub 主分支暂无公开投稿，继续显示六份练习示例。";
+          return;
+        }
+        await open("public",cid);
+        toast("已同步 "+s.count+" 份策略。本次未运行任何外部策略。");
+      }catch(err){
+        info.textContent="同步失败，已保留上次结果。"+err.message;
+        if(/403|429|rate limit/i.test(err.message)){
+          info.textContent+=" 在同一工作区用已登录的 GitHub CLI 运行 python -m coop_lab.agent sync --gh，然后刷新页面。";
+        }
+      }
+    });
+  }
   function board(cid){
     const all=db.items, count=k=>all.filter(r=>r.item.kind===k).length;
     const versions=state.versions.filter(v=>v.receipt.challenge);
     const authors=new Set(all.map(r=>r.item.author.toLowerCase()));
     root.innerHTML=`<div class="titleline"><h1>社区贡献</h1>
        <div class="action-row">
+       <a class="button secondary" href="#community/public">公共成果</a>
        <a class="button secondary" href="#community/import">导入贡献包</a>
        <a class="button primary" href="#community/new/${cid}">＋ 提交策略</a></div></div>
       <section class="co-banner">
         <div><b>本地协作 · ${authors.size} 位署名者</b><h2>一次提交，多人复验</h2>
-        <p>下载 JSON 贡献包发给组员。组员在自己的电脑上导入、复验，再把带回执的贡献包发回来。记录只保存在本机。</p>
+        <p>下载 JSON 贡献包与组员交换，或用 Agent CLI 预览投稿。GitHub 合并后，其他人可以从「公共成果」同步并独立复验。</p>
         <details><summary>可选 · 预览本机审核流程</summary><p>另开终端运行 <code>python -m coop_lab.hub</code>，再打开<a class="ch-link" target="_blank" rel="noopener" href="http://127.0.0.1:8768/#${cid==="all"?"home":"c/"+cid}">本机协作区 ↗</a>。</p></details></div>
         <div class="co-numbers">${Object.entries(kinds).map(([k,label])=>`<button data-kind="${k}" aria-pressed="${filter===k}">
           <strong>${count(k)}</strong><b>${label}记录</b></button>`).join("")}</div></section>
@@ -243,6 +331,12 @@ window.communityUI=(()=>{
       <section class="co-box"><h2>分享与复验</h2>
         <p>分享文件包含${i.ref||isStrategy?"策略源码、成绩摘要、关联回执和反例":"封存划分的选点对照及说明"}。请先检查公开内容。</p>
         <button class="secondary" id="co-export">下载贡献包 ↓</button>
+        ${isStrategy&&row.job?`<details class="pub-command"><summary>让 Agent 准备 GitHub 投稿</summary>
+          <p>在项目根目录运行以下命令预览。若使用其他工作区，在 contribution 前加上 --root 及其路径。</p>
+          <pre id="pub-cli">python -m coop_lab.agent contribution submit --id ${i.id}</pre>
+          <button type="button" id="pub-clip" class="secondary">复制预览命令</button>
+          <p>确认署名与 gh 账号相同、内容可以公开后，追加 --publish 创建 PR。仅上传本策略与摘要。网页不会自动发布。</p></details>`:""}
+        ${isStrategy?`<a class="ch-link" href="#community/public/${cid}">查看公共成果 →</a>`:""}
         ${isStrategy?`<p>收到组员的回执后，在<a class="ch-link" href="#community/import">导入贡献包</a>中合并记录。</p>`:""}
         ${isStrategy?`<hr><h3>用本机评测器重跑</h3>
           <p>用另一位参与者的署名开启新的离线任务，比对评测条件、结果与成本。API ¥0。</p>
@@ -258,6 +352,9 @@ window.communityUI=(()=>{
           <div><strong>${esc(x.item.author)}</strong><small>${x.item.kind==="review"?x.job?"本机任务":modes[x.verdict]:evidence(x.item.evidence)}</small></div>
           <span>${status(x)}　↗</span></a>`).join("")||'<p>暂无关联记录。组员复验或补充反例后，导入对方回传的贡献包即可汇总。</p>'}</div>`:""}${foot}`;
     $("co-export").onclick=run(()=>download(i.id));
+    if($("pub-clip"))$("pub-clip").onclick=guarded(async()=>{
+      await navigator.clipboard.writeText($("pub-cli").textContent);toast("已复制预览命令。");
+    });
     if($("co-repeat")){
       if(alias===i.author)$("co-repeat").elements.author.value="";
       $("co-repeat").onsubmit=run(data=>launch({ref:i.id,...data}));
@@ -310,7 +407,8 @@ window.communityUI=(()=>{
       const [catalog,boardData]=await Promise.all([tasks||api("/api/challenges").then(x=>x.challenges),api("/api/community")]);
       if(id!==generation||root.hidden)return;
       tasks=catalog;db=boardData;
-      if(key==="import")importForm();
+      if(key==="public")await publicBoard(slot,id);
+      else if(key==="import")importForm();
       else if(key==="new")submit(slot);
       else if(key==="case")await caseForm(slot,id);
       else if(slot&&pick(slot))detail(pick(slot));

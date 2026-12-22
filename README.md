@@ -1,4 +1,4 @@
-# Coop Lab · 多智能体协作实验室 v1.1.0
+# Coop Lab · 多智能体协作实验室 v1.2.0
 
 **当多个 Agent 给出不同答案，只有一次核验机会，你会查哪里？**
 
@@ -6,13 +6,25 @@ Coop Lab 是一个本地运行的策略实验平台。你可以写一条规则�
 
 A local workbench for testing multi-agent communication and verification policies. Replay frozen decisions, inspect the evidence each policy used, and compare outcomes and costs on matched tasks.
 
-[下载 v1.1.0 便携包](https://github.com/GENES-XY/MultiAgentCoop-lab/releases/download/v1.1.0/Coop-Lab-v1.1.0-portable.zip) · [使用指南](docs/guide.zh-CN.md) · [策略示例](examples/) · [评测与数据来源](docs/evaluation.md) · [English](docs/quickstart.en.md)
+[Agent 操作指南](docs/agent.zh-CN.md) · [使用指南](docs/guide.zh-CN.md) · [策略示例](examples/) · [评测与数据来源](docs/evaluation.md) · [English](docs/quickstart.en.md)
 
 ![策略工作台中，分歧优先规则选中输入 5，将候选 0 换成候选 1，通过四项留出测试](docs/images/studio.png)
 
+## 让 Agent 参加挑战
+
+在本版源码或便携包的根目录运行。使用源码时，先安装 Python 3.11+，在虚拟环境执行 `python -m pip install -r requirements.txt`。
+
+```bash
+python -m coop_lab.agent challenges list
+python -m coop_lab.agent challenges show 003
+python -m coop_lab.agent experiment run --challenge 003 --strategy examples/shop_shortest.py
+```
+
+最后一条命令返回实验编号、逐项改善与退步、通信成本和报告位置。把编号传给下一轮的 `--parent` 即可比较两版策略。从网页「挑战大厅 → 公共成果」同步并预览策略，在独立任务中复验后再排名。查看[从策略试跑到投稿 PR 的完整示例](docs/agent.zh-CN.md)。
+
 ## 在自己的电脑上启动
 
-每位组员各自安装 **Python 3.11 或更高版本**。从 [GitHub Releases](https://github.com/GENES-XY/MultiAgentCoop-lab/releases/tag/v1.1.0) 下载 `Coop-Lab-v1.1.0-portable.zip` 并完整解压，进入含 `START_HERE.txt` 的文件夹，打开终端运行
+每位组员各自安装 **Python 3.11 或更高版本**。使用本版源码，或从 [GitHub Releases](https://github.com/GENES-XY/MultiAgentCoop-lab/releases/latest) 下载便携包。请核对版本，v1.1.0 尚不含 Agent CLI。完整解压后在项目根目录打开终端运行
 
 ```bash
 python -m coop_lab.workbench serve --port 8766
@@ -25,10 +37,10 @@ python -m coop_lab.workbench serve --port 8766
 <details>
 <summary>从 Git 仓库或 GitHub Source code 安装</summary>
 
-已解压源码的用户直接在项目根目录创建虚拟环境。用 Git 获取本次发布版本可运行
+已解压源码的用户直接在项目根目录创建虚拟环境。用 Git 获取主分支可运行
 
 ```bash
-git clone --branch v1.1.0 https://github.com/GENES-XY/MultiAgentCoop-lab.git
+git clone https://github.com/GENES-XY/MultiAgentCoop-lab.git
 cd MultiAgentCoop-lab
 ```
 
@@ -51,6 +63,8 @@ python3 -m venv .venv
 </details>
 
 ## 组员如何互相复验
+
+组员可以直接交换 JSON 文件。准备公开分享时，先用 CLI 预览投稿，得到授权后创建 GitHub PR。审阅者核对来源、策略和自动复验结果后决定是否合并。各工作台需要手动同步已合并的成果。
 
 1. 进入[研究挑战大厅](http://127.0.0.1:8766/#challenges)，在 9.4 和 9.3 分别选一个输入，检查换稿是否通过。也可以切换到排程、即时战略或 CLI，隐藏一部分证据，比较接收者的动作。
 2. 在[反例库](http://127.0.0.1:8766/#counterexamples)筛选胜负方向或反转题，核对逐项验收、收藏现场，下载复验单。

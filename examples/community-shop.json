@@ -4,14 +4,14 @@
     {
       "author": "示例作者",
       "challenge": "003",
-      "id": "29c99a96ac20005e8036d1ae1c39b22a54d38bd79010cbb7c1ae36236dd76651",
+      "id": "ec35d26a2deff1fc63bf7dcfcd2dc9421d32b1d44d589e82cf9e525a3db7afc1",
       "kind": "strategy",
       "note": "始终优先分享编号 E1 的记录。这个简单规则用于练习复验与报告失败案例。",
       "result": {
         "base": "153.333333",
         "cost": "82.666667",
         "decisions": "c011c4dfb99ec0c57030f748e23c712b2243127469875377536b7ea6f90203ce",
-        "design": "74a029cf22320408faba10f516c725c12ab6d9de2a1cef611c77ad68fd819c97",
+        "design": "389c767e98a51062272669d931d0c74db4b810d881bd17623406fce6bf8f7d5f",
         "quality": "pass",
         "score": "227.000000"
       },
@@ -31,19 +31,19 @@
         "key": "76100",
         "loss": 109
       },
-      "id": "f1ea2d037a8695058e8c4823c1090734183e471d0246b63045ded95e7fd5073c",
+      "id": "9c0fb620aa76531a0372b7932c846a4a3546fbef95b8be0114087f928c193fb6",
       "kind": "example",
       "note": "工单 76100 中，投稿策略选择最长工序优先，工期比自由摘要推荐的最早可开工优先长。",
-      "ref": "29c99a96ac20005e8036d1ae1c39b22a54d38bd79010cbb7c1ae36236dd76651"
+      "ref": "ec35d26a2deff1fc63bf7dcfcd2dc9421d32b1d44d589e82cf9e525a3db7afc1"
     },
     {
-      "id": "783a7f91dd626d7042f573188e4987e55a7c3a218ccf36c465db61f285e54a6e",
+      "id": "1fe89e6fcb15cde16d35d843e77a42e2d4cd7321eeecb843b1914edfc2e018ca",
       "kind": "review",
       "author": "示例复验者",
       "challenge": "003",
-      "ref": "29c99a96ac20005e8036d1ae1c39b22a54d38bd79010cbb7c1ae36236dd76651",
+      "ref": "ec35d26a2deff1fc63bf7dcfcd2dc9421d32b1d44d589e82cf9e525a3db7afc1",
       "result": {
-        "design": "74a029cf22320408faba10f516c725c12ab6d9de2a1cef611c77ad68fd819c97",
+        "design": "389c767e98a51062272669d931d0c74db4b810d881bd17623406fce6bf8f7d5f",
         "decisions": "c011c4dfb99ec0c57030f748e23c712b2243127469875377536b7ea6f90203ce",
         "quality": "pass",
         "score": "227.000000",
@@ -52,5 +52,5 @@
       }
     }
   ],
-  "checksum": "f8c8ab744da4f0ad6ba133f84231ab4c9deb0199c3c0bcc74da5f0f93d2e70a5"
+  "checksum": "ba34047478b69e4d362d3d71dc228a60816edabd6b122e1e0f009c39a8c3ae56"
 }

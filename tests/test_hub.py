@@ -107,7 +107,7 @@ def wait_for(who, key, status):
         if p["status"] not in ("running", "queued"):
             assert p["status"] == status, p["history"]
             return p
-        time.sleep(.2)
+        time.sleep(.5)  # Poll below the shared 180 reads/minute quota even on slower machines.
     pytest.fail("offline run did not finish")
 
 

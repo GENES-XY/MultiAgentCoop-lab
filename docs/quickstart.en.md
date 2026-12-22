@@ -1,12 +1,14 @@
-# Coop Lab 1.1.0
+# Coop Lab 1.2.0
 
-[中文主页](../README.md) · [Download](https://github.com/GENES-XY/MultiAgentCoop-lab/releases/tag/v1.1.0)
+[中文主页](../README.md) · [Download](https://github.com/GENES-XY/MultiAgentCoop-lab/releases/latest)
 
 Coop Lab is a local workbench with a Chinese interface for comparing how agents communicate evidence and choose what to verify. You can change a rule, replay its decision on one example, and compare it against other policies on the same tasks.
 
 ## Run offline
 
-With Python 3.11 or later installed, extract `Coop-Lab-v1.1.0-portable.zip` and change into the folder containing `START_HERE.txt`. The portable build includes PyYAML. When using a Git checkout or GitHub's source archive, install `python -m pip install -r requirements.txt` first.
+The Agent CLI requires version 1.2.0. Check the version of the release before downloading. See the [CLI guide in Chinese](agent.zh-CN.md) for comparing two revisions, previewing a PR and reproducing a contribution. Run `python -m coop_lab.agent challenges list` to get started.
+
+With Python 3.11 or later installed, extract `Coop-Lab-v1.2.0-portable.zip` and change into the folder containing `START_HERE.txt`. The portable build includes PyYAML. When using a Git checkout or GitHub's source archive, install `python -m pip install -r requirements.txt` first.
 
 ```bash
 python -m coop_lab.workbench serve --port 8766

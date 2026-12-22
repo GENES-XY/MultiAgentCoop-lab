@@ -39,6 +39,11 @@ python -m coop_lab.workbench serve --port 8766
 也可以从 examples 目录上传不同策略。排程、RTS 和 CLI 离线接收者按规则决策。
 真实模型运行需要另行配置并明确启用。按 Ctrl+C 关闭服务。
 
+Agent 离线参与
+python -m coop_lab.agent challenges list
+python -m coop_lab.agent experiment run --challenge 003 --strategy examples/shop_shortest.py
+使用说明见 docs/agent.zh-CN.md。同步公共成果需要联网，实际投稿还需 gh 登录和 --publish。
+
 组员复验
 打开 http://127.0.0.1:8766/#community/import ，预览排程示例或选择组员发来的 JSON 贡献包。
 检查源码后校验并导入，填写署名，点击「启动独立复验」。用「下载贡献包」把复验回执发给组员。

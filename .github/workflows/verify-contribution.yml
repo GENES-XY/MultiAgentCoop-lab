@@ -1,0 +1,47 @@
+name: Coop Lab independent reproduction
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['contributions/**']
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out the trusted base only
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Fetch the submitted object without running or checking out PR code
+        if: github.event_name == 'pull_request'
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags --no-recurse-submodules origin "refs/pull/$NUMBER/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$PR_HEAD"
+      - name: Build and verify the isolated Linux evaluator
+        run: |
+          python3 -m venv "$RUNNER_TEMP/coop"
+          "$RUNNER_TEMP/coop/bin/python" -m pip install --only-binary=:all: PyYAML==6.0.3 pytest==8.4.2
+          docker build -f deploy/Dockerfile --iidfile "$RUNNER_TEMP/image-id" .
+          export COOP_SANDBOX_IMAGE="$(cat "$RUNNER_TEMP/image-id")"
+          test -n "$COOP_SANDBOX_IMAGE"
+          echo "Evaluator $COOP_SANDBOX_IMAGE"
+          "$RUNNER_TEMP/coop/bin/python" -B -m pytest -q tests/test_hub_security.py::test_real_sandbox
+      - name: Reproduce the candidate using that exact image
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          "$RUNNER_TEMP/coop/bin/python" -B -m coop_lab.review \
+            --base "$BASE" --head "$PR_HEAD" --author "$AUTHOR" --image "$(cat "$RUNNER_TEMP/image-id")"

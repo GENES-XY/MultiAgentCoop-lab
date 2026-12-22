@@ -55,7 +55,7 @@
         `<option value="${v.id}" ${v===c?"selected":""}>#${v.id} · ${{"001":"选择核验位置","002":"同题胜负反转"}[v.id]||names[v.domain]}</option>`).join("")}</select>
       <a class="ch-see" href="#counterexamples">反例库 <b>${num(d.rows.length)}</b> →</a>
       <a class="button secondary" href="#community/${c.id}">本机贡献</a>
-      <a class="button secondary" href="#community/import">导入贡献包</a></div></div>
+      <a class="button secondary" href="#community/public/${c.id}">公共成果 →</a></div></div>
       <div class="ch-feature ch-${c.domain}">
         <div class="ch-lead">
           <div class="ch-meta"><b>#${c.id}　${names[c.domain]}</b><span>${c.level} · ${stats[c.domain]}</span></div>
@@ -86,7 +86,7 @@
       const ex=c.examples[cur];
       const task=code?`题 ${ex.key}，第 ${ex.slot+1} 个划分（slot=${ex.slot}）。实现 select_test(inputs)，只读 id、size、visible 和 disagreement，返回一个输入编号。不得按题号或划分硬编码。`:
         `样例 ${ex+1}，${modes[mask]}。实现 organize(packet)，输出 instruction 和 evidence_ids。只用给定证据，兼容遮去结果或条件的输入。比较不发消息、自由摘要模拟规则和自定义策略。`;
-      await navigator.clipboard.writeText(`请在 Coop Lab 本地参与挑战 #${c.id} · ${names[c.domain]}。${c.title}\n${c.question}\n起始现场为${task}\n${brief}。${c.goal}\n参考 docs/evaluation.md 与 examples/，只做离线验证，不调用付费 API。请给出可上传的受限 Python 策略、复现步骤、退步案例和证据局限。`);
+      await navigator.clipboard.writeText(`请在 Coop Lab 本地参与挑战 #${c.id} · ${names[c.domain]}。${c.title}\n${c.question}\n起始现场为${task}\n${brief}。${c.goal}\n先运行 python -m coop_lab.agent challenges show ${c.id}，阅读 docs/agent.zh-CN.md。用 experiment preview、run 和 --parent 迭代两版策略，报告退步、收益和成本。只做离线验证，不调用付费 API，不发布 PR。`);
       toast("已复制挑战说明、策略接口与验收要求。");
     });
     async function demo(){

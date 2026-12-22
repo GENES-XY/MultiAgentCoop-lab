@@ -1,10 +1,12 @@
-# 协作实验室 Coop Lab · v1.1.0
+# 协作实验室 Coop Lab · v1.2.0
+
+使用 [Agent CLI](agent.zh-CN.md) 可以在同一个工作区自动试跑、迭代、准备投稿和核对组员的策略。打开[公共成果](http://127.0.0.1:8766/#community/public)，选择挑战并检查策略源码，点击「导入并查看」后再填写署名、启动独立复验。同步和导入都不会自动运行策略。
 
 在[策略工作台](http://127.0.0.1:8766/#studio)提交一条协作策略，看看它推荐了哪条经验、接收者是否采纳、最终效果如何。也可以在[代码核验](http://127.0.0.1:8766/#selector-lab)里写一条选点规则，试试面对 16 份候选程序，只核验一个输入该怎么选。
 
 ## 在新电脑离线启动
 
-1. 安装 Python 3.11 或更高版本。使用 v1.1.0 源码时，先在仓库根目录运行 `python -m pip install -r requirements.txt`。使用便携包时，解压进入含 `START_HERE.txt` 的文件夹。便携包已附带 PyYAML 纯 Python 模块与许可，运行下面的离线示例无需联网、模型密钥、GPU、游戏引擎或 Node.js。
+1. 安装 Python 3.11 或更高版本。使用 v1.2.0 源码时，先在仓库根目录运行 `python -m pip install -r requirements.txt`。使用便携包时，解压进入含 `START_HERE.txt` 的文件夹。便携包已附带 PyYAML 纯 Python 模块与许可，运行下面的离线示例无需联网、模型密钥、GPU、游戏引擎或 Node.js。
 2. 在该文件夹打开终端，运行下面的命令，保持终端开启。
 
 ```bash
@@ -178,7 +180,7 @@ python -m coop_lab.workbench start-live --job <job-id> --live --resume
 
 ## 历史实验与回放
 
-v1.1.0 附带代码核验与排程的只读展示数据、游戏规则短片、真实对局回放，以及供新策略重算的核验记录和 8 个历史 RTS 现场。压缩包不含实验数据库、模型原始请求或 API 凭据。CLI 案例可直接回看简要路径，查看完整决策理由需要本地有原始 V6 开发记录。迁移时先停止相关写入，再把需要的已封存开发实验目录放到新数据根的 `runs/` 下。
+v1.2.0 附带代码核验与排程的只读展示数据、游戏规则短片、真实对局回放，以及供新策略重算的核验记录和 8 个历史 RTS 现场。压缩包不含实验数据库、模型原始请求或 API 凭据。CLI 案例可直接回看简要路径，查看完整决策理由需要本地有原始 V6 开发记录。迁移时先停止相关写入，再把需要的已封存开发实验目录放到新数据根的 `runs/` 下。
 
 「研究档案 → 实验记录」可另行导入旧报告，将自带视频放到数据根的 `replays/` 下。排程导入格式示例为
 
@@ -190,7 +192,7 @@ v1.1.0 附带代码核验与排程的只读展示数据、游戏规则短片、�
 
 ## 开发者复算与打包
 
-在 Git 仓库中执行 `python scripts/package-coop-workbench.py`，生成 `output/Coop-Lab-v1.1.0-portable.zip`。脚本将当前环境的 PyYAML 6.x 纯 Python 模块与许可一起打包。`checksums.json` 记录包内每个文件的 SHA-256，校验表自身除外。
+在 Git 仓库中执行 `python scripts/package-coop-workbench.py`，生成 `output/Coop-Lab-v1.2.0-portable.zip`。脚本将当前环境的 PyYAML 6.x 纯 Python 模块与许可一起打包。`checksums.json` 记录包内每个文件的 SHA-256，校验表自身除外。
 
 若本机保留首批和独立复验的封存记录，可依次用 `python scripts/build_one_check_showcase.py` 重新生成展示数据 `one-check.json`，再用 `python scripts/build_selector_data.py` 生成核验策略所需的 `selector_data.json.gz`。它们按列导出等价分组和核验结果，不执行候选程序。只持有便携包时，使用包内已生成的数据即可。可选测试需要 pytest。
 

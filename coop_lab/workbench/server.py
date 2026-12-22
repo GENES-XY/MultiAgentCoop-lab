@@ -10,7 +10,7 @@ import sys
 import zipfile
 from urllib.parse import parse_qs, urlsplit
 
-from coop_lab import plugins, protocol
+from coop_lab import exchange, plugins, protocol
 from pilot.config import digest
 from .catalog import Catalog, redact, sha
 from .state import State
@@ -129,6 +129,8 @@ def make_server(root, port=8766, allow_study_live=False):
                     return self.respond(challenges.catalogue())
                 if route.path == "/api/community":
                     return self.respond(community.board(state))
+                if route.path == "/api/public-results":
+                    return self.respond(exchange.leaderboard(state))
                 if route.path == "/api/community-sample":
                     return self.respond(json.loads((Path(__file__).resolve().parents[2] / "examples" / "community-shop.json").read_bytes()))
                 if route.path == "/api/community-proof":
@@ -239,6 +241,13 @@ def make_server(root, port=8766, allow_study_live=False):
                 if not isinstance(body, dict):
                     raise ValueError("Object required")
                 path = urlsplit(self.path).path
+                if path == "/api/public-sync":
+                    if body:
+                        raise ValueError("仅允许同步固定的 GitHub 仓库。")
+                    return self.respond(exchange.sync(state))
+                if path == "/api/public-import":
+                    item = exchange.select(state, body["id"])
+                    return self.respond(community.receive(state, exchange.packet(item)), 201)
                 if path == "/api/community-submit":
                     return self.respond(community.submit(state, body), 201)
                 if path == "/api/community-prepare":
